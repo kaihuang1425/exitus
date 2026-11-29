@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EXITUS</title>
+<meta name="description" content="EXITUS is a free fire evacuation simulator. Load a floor plan, start a fire and see where people get stuck, and why.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..800,0..100,0..1&family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Geist:wght@400;500;600&family=Fragment+Mono:ital@0;1&display=swap">
+<script>try{if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")}catch(e){}</script>
+</head>
+<body class="land">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="fuse" aria-hidden="true"><i class="burnt"></i><i class="spark"></i></div>
+  <div class="wrap top-in">
+    <a class="mark" href="#main" aria-label="EXITUS, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mk-spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6F36A" stop-opacity="0.75"/><stop offset="1" stop-color="#B6F36A" stop-opacity="0"/></linearGradient></defs><path class="spill" d="M18.4 25.5h3.6l6.5 5.5H14.5z" fill="url(#mk-spill)"/><path d="M10 25.5V12a6 6 0 0 1 12 0v13.5z" fill="#B6F36A"/><path class="door" d="M10 25.5V12a6 6 0 0 1 8.4-5.5v19z" fill="#221A2E"/><circle cx="16.7" cy="17.6" r="0.95" fill="#B6F36A"/><path d="M8 25.5V12a8 8 0 0 1 16 0v13.5M5 25.5h22" fill="none" stroke="#F2EAF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>EXITUS</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#why"><b>01</b>Why</a>
+      <a href="#how"><b>02</b>How it works</a>
+      <a href="#kiro"><b>03</b>Built with Kiro</a>
+      <a href="#upload"><b>04</b>Your floor plan</a>
+      <i class="nav-dot" aria-hidden="true"></i>
+    </nav>
+    <a class="open" href="app.html">Open simulator <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-bg" aria-hidden="true"><img class="hb-intro" src="img/hands.jpg" alt="" width="2000" height="1333" decoding="async" fetchpriority="high"><img class="hb-page" src="img/firefighter.jpg" alt="" width="2000" height="1333" decoding="async"></div>
+    <div class="hero-copy">
+      <p class="kick">Average time to escape a house fire after the alarm</p>
+      <h1 id="hero-h" aria-label="3 minutes or less."><span class="ln big"><span class="hn" id="hero-num">3</span> minutes</span> <span class="ln less">or less.</span></h1>
+      <p class="lede">EXITUS simulates a fire evacuation in any space you give it and finds the blind spots, like the one door everyone runs for.</p>
+      <div class="cta">
+        <a class="btn pri" href="app.html">Start simulation <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn line" href="#upload">Upload floor plan</a>
+      </div>
+    </div>
+    <figure class="stage" id="stage" aria-describedby="hero-desc">
+      <div class="stage-3d" id="hero-3d"></div>
+      <div class="stage-flash" aria-hidden="true"></div>
+      <div class="stage-hud" aria-hidden="true">
+        <span class="read time"><b id="hud-t">0:00</b></span>
+        <span class="read ok"><b id="hud-out">0</b><small>of <span id="hud-all">144</span> out</small></span>
+        <span class="read lost"><b id="hud-ghosts">0</b><small id="hud-gl">ghosts</small></span>
+      </div>
+      <p class="stage-hint" id="hero-hint" aria-hidden="true"><span class="tap"><i></i></span>Try setting a fire</p>
+      <p class="stage-toast" id="hero-toast" role="status"></p>
+      <p class="stage-wait" id="hero-wait">Loading the simulation…</p>
+      <p class="sr-only" id="hero-desc">Live simulation of a fire at a Halloween party in Blackthorn Manor, a fictional house with 144 guests. The camera follows the fire, the crowds at the doors and the first person who doesn't get out.</p>
+    </figure>
+    <a class="scroll-cue" href="#why"><span>See why it matters</span><i aria-hidden="true"></i></a>
+  </section>
+
+
+  <section class="band" id="why" aria-labelledby="band-h">
+    <img class="band-photo" src="img/exit-corridor.jpg" alt="" width="1600" height="980" loading="lazy" decoding="async">
+    <div class="wrap band-in">
+      <p class="chapter"><b>01</b>Why it matters</p>
+      <p class="band-kick">The Cocoanut Grove nightclub, Boston, 1942 <a class="src-i" href="https://en.wikipedia.org/wiki/Cocoanut_Grove_fire" target="_blank" rel="noopener" aria-label="Source: Cocoanut Grove fire" data-tip="Cocoanut Grove fire: NFPA records, Wikipedia"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 8.5h4 M6.5 11h4"/></svg></a></p>
+      <h2 id="band-h">Its main way out was one revolving door. <span class="turn">It jammed. 492 people died.</span></h2>
+      <p class="band-after">Since then, every revolving door needs a swinging door beside it.</p>
+    </div>
+  </section>
+
+  <section class="why wrap" aria-labelledby="why-run">
+    <h3 class="why-run" id="why-run"><i class="live-dot" aria-hidden="true"></i><span id="why-a">The fire starts in the entrance hall.</span> <span class="turn" id="why-b">Half the guests still leave by the front door.</span></h3>
+    <ol class="ledger" id="ledger">
+      <li>
+        <p class="num" aria-label="1 in 3"><span data-to="1">1</span><small class="in">in</small>3</p>
+        <p class="fact">thought they'd have 6+ minutes before it turned deadly. <a class="src-i" href="https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning" target="_blank" rel="noopener" aria-label="Source: NFPA escape planning survey" data-tip="NFPA escape planning survey"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 8.5h4 M6.5 11h4"/></svg></a></p>
+        <i class="wire" aria-hidden="true"><svg class="ecg" viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 15 H22 l3 -3 3 3 H34 l4 -12 5 24 4 -18 3 9 H66 l3 -3 3 3 H78 l3 -8 4 16 3 -11 2 6 H104 l2 -2 2 2 H160"/></svg></i>
+        <p class="live"><b id="lv-first">0:21</b><span>first guest lost</span></p>
+      </li>
+      <li>
+        <p class="num"><span data-to="8">8</span><small>%</small></p>
+        <p class="fact">would think to get out first at the alarm. <a class="src-i" href="https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning" target="_blank" rel="noopener" aria-label="Source: NFPA escape planning survey" data-tip="NFPA escape planning survey"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 8.5h4 M6.5 11h4"/></svg></a></p>
+        <i class="wire" aria-hidden="true"><svg class="ecg" viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 15 H22 l3 -3 3 3 H34 l4 -12 5 24 4 -18 3 9 H66 l3 -3 3 3 H78 l3 -8 4 16 3 -11 2 6 H104 l2 -2 2 2 H160"/></svg></i>
+        <p class="live"><b id="lv-late">7 of 16</b><span>lost started late</span></p>
+      </li>
+      <li>
+        <p class="num" aria-label="2 in 3"><span data-to="2">2</span><small class="in">in</small>3</p>
+        <p class="fact">at The Station nightclub (2003) tried the main entrance. 100 died. <a class="src-i" href="https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003" target="_blank" rel="noopener" aria-label="Source: NIST investigation of The Station fire" data-tip="NIST investigation of The Station fire"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6.5 8.5h4 M6.5 11h4"/></svg></a></p>
+        <i class="wire" aria-hidden="true"><svg class="ecg" viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 15 H22 l3 -3 3 3 H34 l4 -12 5 24 4 -18 3 9 H66 l3 -3 3 3 H78 l3 -8 4 16 3 -11 2 6 H104 l2 -2 2 2 H160"/></svg></i>
+        <p class="live"><b id="lv-door">65 of 128</b><span id="lv-door-l">chose the front door, 1 of 4 exits</span></p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="how wrap" id="how" aria-labelledby="how-h">
+    <div>
+      <p class="chapter"><b>02</b>How it works</p>
+      <h2 id="how-h">Start a fire anywhere in the room. <span class="burn">See who can't access the exit.</span></h2>
+    </div>
+    <div class="tally" role="group" aria-labelledby="tally-h">
+    <p class="tally-n"><b id="tl-n">16</b><span id="tally-h">of <span id="tl-all">144</span> guests lost in the run above</span></p>
+      <div class="tally-body">
+        <div class="tally-ghosts" id="tl-ghosts" role="group" aria-label="One ghost per lost guest. Pick one to see where they were lost."></div>
+        <p class="tally-key" id="tl-key"></p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="kiro wrap" id="kiro" aria-labelledby="kiro-h">
+    <p class="chapter"><b>03</b>Built with Kiro</p>
+    <h2 id="kiro-h">Can the importer find <span class="burn">every door we drew?</span></h2>
+    <ol class="pipe" id="pipe" role="tablist" aria-label="Kiro specs and importer tests">
+      <li role="presentation"><button type="button" role="tab" id="kt-spec" aria-controls="kp-spec" aria-selected="true" data-cap="What the floor-plan reader must find"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/></svg></span><b>Spec</b><code>specs/universal-import</code></button></li>
+      <li role="presentation"><button type="button" role="tab" id="kt-steer" aria-controls="kp-steer" aria-selected="false" tabindex="-1" data-cap="Walking speed and exit choice, written down once"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><b>Steering</b><code>steering/simulation-model</code></button></li>
+      <li role="presentation"><button type="button" role="tab" id="kt-hook" aria-controls="term" aria-selected="false" tabindex="-1" data-cap="The hook config points to the importer tests"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13.5h6L10 22l8-11.5h-6z"/></svg></span><b>Hook</b><code>hooks/detector-regression</code></button></li>
+      <li role="presentation"><button type="button" role="tab" id="kt-checks" aria-controls="term" aria-selected="false" tabindex="-1" data-cap="Four properties across 210 generated cases"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><b>Checks</b><code>4 properties</code></button></li>
+    </ol>
+    <div class="kpanel" id="kpanel">
+      <p class="term-cap"><span id="kcap">What the floor-plan reader must find</span><button type="button" id="term-replay">Replay <span aria-hidden="true">↻</span></button></p>
+      <div class="kview spec-file" id="kp-spec" role="tabpanel" aria-labelledby="kt-spec">
+        <p class="spec-tab"><span>.kiro/specs/universal-import/</span>design.md</p>
+        <pre class="spec-body"><span class="ln">60</span><b>Property 2: It finds what was drawn</b>
+<span class="ln">61</span><em>For any</em> generated drawing, the Detector <strong>SHALL</strong> report exactly as many exits, doorways and
+<span class="ln">62</span>named rooms as the layout has, and exactly one main entrance.
+<span class="ln">63</span><i>Validates: Requirements 2.1, 2.2, 2.3, 3.1, 3.2, 3.3</i></pre>
+      </div>
+      <div class="kview spec-file" id="kp-steer" role="tabpanel" aria-labelledby="kt-steer" hidden>
+        <p class="spec-tab"><span>.kiro/steering/</span>simulation-model.md</p>
+        <pre class="spec-body"><span class="ln">37</span><b>## Occupants (step every 0.05 s)</b>
+<span class="ln">40</span>  Radius 0.22 m. Unimpeded speed sampled from a normal distribution, mean <strong>1.3 m/s</strong>,
+<span class="ln">41</span>  sd 0.2, clamped 0.6–1.8.
+<span class="ln">45</span>- <b>Exit familiarity:</b> a share of occupants prefers the exit marked <em>"main entrance"</em>.
+<span class="ln">46</span>  Exit cost = path length × (1 + β) for non-familiar exits. Exit signs set β to 0 for
+<span class="ln">47</span>  occupants in their zone.</pre>
+      </div>
+      <pre class="kview term" id="term" role="tabpanel" aria-labelledby="kt-hook" hidden><span class="tl"><span class="p">›</span> <span class="cmd">npm run test:prop</span></span>
+<span class="tl"><span class="h">example</span> importer test output</span>
+<span class="tl ok"><span class="y">✓</span> generated drawings become buildings <span class="n" data-n="60">60</span></span>
+<span class="tl ok"><span class="y">✓</span> rooms, doors and exits match        <span class="n" data-n="60">60</span></span>
+<span class="tl ok"><span class="y">✓</span> scale within 15%                    <span class="n" data-n="60">60</span></span>
+<span class="tl ok"><span class="y">✓</span> frames and title blocks ignored     <span class="n" data-n="30">30</span></span>
+<span class="tl sum">210 generated cases · 4 properties</span></pre>
+    </div>
+  </section>
+
+  <section class="upload wrap" id="upload" aria-labelledby="up-h">
+    <div>
+      <p class="chapter"><b>04</b>Your floor plan</p>
+      <h2 id="up-h">Drop in your floor plan. <span class="turn">It finds the rooms, doors and exits.</span></h2>
+    </div>
+    <article class="row">
+      <figure class="pic drop" aria-describedby="detect-found">
+        <canvas id="detect-scene" role="img" aria-label="A floor plan with the walls, rooms, doorways, exits and estimated scale the detector found drawn over it"></canvas>
+        <p class="drop-over" aria-hidden="true">Drop it here</p>
+      </figure>
+      <div class="row-copy">
+        <p class="found mono" id="detect-found" aria-live="polite">Reading Apartment 13B…</p>
+        <div class="cta">
+          <label class="btn pri file">Upload floor plan <span class="arr" aria-hidden="true">↑</span><input type="file" id="detect-file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf"></label>
+          <button class="btn pri" type="button" id="detect-go" hidden>Open it in the simulator <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <p class="fine">PNG, JPEG or PDF · it never leaves your browser</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="limits wrap" aria-labelledby="limits-h">
+    <h2 id="limits-h">Use it to talk through your escape plan. <span class="turn">Then practise it for real.</span></h2>
+    <div class="last">
+      <p class="last-stat"><b>47%</b> of Americans with a fire escape plan have practised it. <a class="src" href="https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning" target="_blank" rel="noopener">NFPA</a></p>
+      <div class="cta">
+        <a class="btn pri" href="app.html">Start simulation <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn line" href="#upload">Upload floor plan</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <span>EXITUS · Made for Kiroween 2026, Kiro's Halloween hackathon · MIT licence</span>
+  <span>Sources: <a href="https://www.ul.com/news/ul-fire-safety-research-institute-introduces-close-your-door-help-save-lives" target="_blank" rel="noopener">UL FSRI</a> · <a href="https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning" target="_blank" rel="noopener">NFPA</a> · <a href="https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003" target="_blank" rel="noopener">NIST</a> · <a href="https://en.wikipedia.org/wiki/Cocoanut_Grove_fire" target="_blank" rel="noopener">Cocoanut Grove fire</a></span>
+  <span>Photos: <a href="https://unsplash.com/photos/an-older-woman-holding-a-babys-hand-y0OAmd_COUM" target="_blank" rel="noopener">Rod Long</a>, <a href="https://unsplash.com/photos/a-firefighter-stands-in-front-of-a-fiery-sky-HB2bIpK9_Tk" target="_blank" rel="noopener">Jarden Bellamkonda</a>, <a href="https://unsplash.com/photos/su8Aac0Z1is" target="_blank" rel="noopener">Itay Peer</a> (Unsplash) · People: <a href="https://poly.pizza/u/Quaternius" target="_blank" rel="noopener">Quaternius</a> (CC0) · Fire footage: <a href="https://mixkit.co/free-stock-video/vertical-video-of-blazing-flames-over-a-black-backdrop-52284/" target="_blank" rel="noopener">Mixkit</a></span>
+</footer>
+
+<button class="pause" id="pause" type="button" aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+
+<script type="module" src="/src/landing/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,955 @@
+/* The demo's one stylesheet, taken from the landing page (landing.css, kiroween.css) and the approved boards.
+   Class prefix: ex-. Tokens, the three type roles, buttons, the HUD pills with their count roll and "+n", chips, cause
+   chips, the logo mark and the reduced-motion rules; then the frame: the slim top bar, the stage, the dock, the one
+   floating layer (a drawer on desktop, a bottom sheet at 760 px and under), the one toast, and the disclaimer footer.
+   Then each screen's own pieces: Simulate (sim-) and Your plan (plan-). Loaded last, so anything older still takes
+   its tokens and type. */
+
+:root,
+body.app {
+  color-scheme: dark;
+  /* ground, stepping up in tone */
+  --void: #050307;
+  --crypt: #0E0914;
+  --slab: #171021;
+  --slab-2: #1E1629;
+  --slab-3: #2A2036;
+  --seam: rgba(242, 234, 248, 0.09);
+  --seam-2: rgba(242, 234, 248, 0.16);
+  /* ink */
+  --bone: #F2EAF8;
+  --ash: #B9AEC7;
+  --dust: #8B8199;
+  --dim: #6E6680;
+  /* one meaning each: fire, a way out, lost, an action, smoke */
+  --pumpkin: #FF7A1A;
+  --ember: #FFB066;
+  --ecto: #B6F36A;
+  --rose: #FF8FA3;
+  --red: #FF4D6A;
+  --candle: #FFD66B;
+  --kiro: #9046FF;
+  --kiro-hi: #A866FF;
+  --kiro-deep: #3A1673;
+  --act: #7C3AED;
+  --lilac: #C59EFF;
+  --ghost: #EEE6FF;
+  --witch: linear-gradient(100deg, #9046FF 0%, #C150C8 52%, #FF7A1A 100%);
+  /* type: Fraunces for titles and big numbers, Geist for reading, Fragment Mono for anything you compare */
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --serif: var(--display);
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Fragment Mono", ui-monospace, "Cascadia Mono", monospace;
+  --fv: "SOFT" 50, "WONK" 1, "opsz" 72;
+  --fv-big: "SOFT" 30, "WONK" 1, "opsz" 144;
+  --fv-calm: "SOFT" 100, "WONK" 0, "opsz" 28;
+  /* motion: 120-320 ms, ease-out; the spring only for small things */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-land: cubic-bezier(0.34, 1.45, 0.5, 1);
+  /* the frame */
+  --ex-bar-h: 60px;
+  --ex-dock-h: 64px;
+  --ex-layer-w: 404px;
+  --ex-foot-h: 45px;
+}
+
+/* ---------- the three type roles ---------- */
+.ex-title { margin: 0; font: 560 20px/1.2 var(--display); font-variation-settings: var(--fv); letter-spacing: -0.01em; color: var(--bone); }
+.ex-num { font-family: var(--display); font-variation-settings: var(--fv); font-variant-numeric: tabular-nums; }
+.ex-mono { font-family: var(--mono); }
+.ex-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ex-i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- buttons: primary and line, plus a quiet text button ---------- */
+.ex-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 13px; font: 500 15px/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.2s, box-shadow 0.2s, transform 0.2s var(--ease), color 0.2s; }
+.ex-btn:active { transform: scale(0.97); }
+.ex-btn.pri { background: var(--act); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 30px -12px rgba(144, 70, 255, 0.85); }
+.ex-btn.pri:hover { background: #8B4CF0; color: #fff; }
+.ex-btn.pri:disabled { background: var(--slab-3); color: var(--ash); box-shadow: inset 0 0 0 1px var(--seam); cursor: default; transform: none; }
+.ex-btn.line { background: var(--slab); color: var(--bone); box-shadow: inset 0 0 0 1px var(--seam-2); }
+.ex-btn.line:hover { color: var(--bone); box-shadow: inset 0 0 0 1px var(--lilac); }
+.ex-btn.line .ex-i { color: var(--lilac); }
+.ex-btn.text { min-height: 44px; padding: 0 12px; background: none; color: var(--lilac); }
+.ex-btn.text:hover { color: var(--bone); background: var(--slab-2); }
+.ex-btn .arr { transition: transform 0.25s var(--ease); }
+.ex-btn:hover .arr { transform: translateX(3px); }
+
+/* ---------- the logo mark: the door the light spills out of ---------- */
+.ex-mark { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; padding-right: 10px; color: var(--bone); text-decoration: none; font: 640 15px/1 var(--display); font-variation-settings: var(--fv); letter-spacing: 0.08em; }
+.ex-mark:hover { color: var(--bone); }
+.ex-mark svg { width: 28px; height: 28px; flex: none; overflow: visible; filter: drop-shadow(0 0 10px rgba(182, 243, 106, 0.35)); transition: filter 0.3s; }
+.ex-mark:hover svg { filter: drop-shadow(0 0 16px rgba(182, 243, 106, 0.6)); }
+.ex-mark .door { transform-origin: 10px 25.5px; transition: transform 0.4s var(--ease); }
+.ex-mark .spill { transform-origin: 20px 25.5px; opacity: 0.85; transition: transform 0.4s var(--ease), opacity 0.4s; }
+.ex-mark:hover .door, .ex-mark:focus-visible .door { transform: scaleX(0.55); }
+.ex-mark:hover .spill, .ex-mark:focus-visible .spill { transform: scaleX(1.6); opacity: 1; }
+
+/* ---------- HUD pills: counts roll, a rise pops with "+n", a loss jolts its box ---------- */
+.ex-read { position: relative; display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 10px 14px 0; border: 0; border-radius: 13px; background: rgba(10, 7, 15, 0.84); box-shadow: inset 0 0 0 1px var(--seam-2); color: var(--bone); font: inherit; }
+.ex-read b { display: inline-block; font: 560 22px/1 var(--display); font-variation-settings: var(--fv); font-variant-numeric: tabular-nums; }
+.ex-read small { font: 400 12px var(--mono); color: var(--ash); }
+.ex-read.ok { box-shadow: inset 0 0 0 1px rgba(182, 243, 106, 0.32), 0 0 24px -10px rgba(182, 243, 106, 0.6); }
+.ex-read.ok b { color: var(--ecto); text-shadow: 0 0 14px rgba(182, 243, 106, 0.6); }
+.ex-read.lost { box-shadow: inset 0 0 0 1px rgba(255, 143, 163, 0.35), 0 0 24px -10px rgba(255, 143, 163, 0.6); }
+.ex-read.lost b { color: var(--rose); text-shadow: 0 0 14px rgba(255, 143, 163, 0.65); }
+.ex-read.lost.zero b { color: var(--bone); text-shadow: none; }
+button.ex-read { cursor: pointer; transition: box-shadow 0.2s; }
+button.ex-read.lost:hover, button.ex-read.lost[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--rose), 0 0 26px -8px rgba(255, 143, 163, 0.8); }
+.ex-read.tm { display: none; }
+.ex-read.tm b { font: 400 15px var(--mono); color: var(--bone); }
+.ex-roll { animation: ex-roll 0.26s var(--ease); }
+@keyframes ex-roll { from { transform: translateY(0.45em); opacity: 0; filter: blur(3px); } }
+.ex-pop { animation: ex-pop 0.42s var(--ease-land); }
+@keyframes ex-pop { 35% { transform: scale(1.35); filter: brightness(1.5); } }
+.ex-plus { position: absolute; right: 10px; top: -6px; font: 500 12.5px var(--mono); font-style: normal; pointer-events: none; animation: ex-rise 0.6s ease-out forwards; }
+.ex-read.ok .ex-plus { color: var(--ecto); }
+.ex-read.lost .ex-plus { color: var(--rose); }
+@keyframes ex-rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-16px); } }
+.ex-jolt { animation: ex-jolt 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes ex-jolt { 0%, 100% { transform: none; } 15% { transform: translateX(-5px) rotate(-1.4deg); } 30% { transform: translateX(5px) rotate(1.1deg); } 45% { transform: translateX(-3px); } 60% { transform: translateX(2px); } 80% { transform: translateX(-1px); } }
+
+/* live chips: the legend for the colours people wear */
+.ex-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 4px; }
+.ex-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 9px; border-radius: 99px; background: rgba(10, 7, 15, 0.84); box-shadow: inset 0 0 0 1px var(--seam); font: 400 13px/1 var(--sans); color: var(--ash); white-space: nowrap; }
+.ex-chip b { font: 400 13px var(--mono); color: var(--bone); }
+.ex-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+
+/* cause chips: a lost person's cause in its colour */
+.ex-cz { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 0 13px 0 10px; border-radius: 99px; background: var(--slab); box-shadow: inset 0 0 0 1px var(--seam); font: 400 13.5px var(--sans); color: var(--ash); }
+.ex-cz i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.ex-cz b { font: 560 16px var(--display); font-variation-settings: var(--fv); color: var(--bone); font-variant-numeric: tabular-nums; }
+
+/* ================= the frame ================= */
+body.app { margin: 0; background: var(--void); color: var(--bone); font: 400 15px/1.5 var(--sans); overflow: hidden; }
+body.app :focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; border-radius: 8px; }
+.ex-app { display: grid; grid-template-rows: var(--ex-bar-h) minmax(0, 1fr) auto; height: 100vh; height: 100dvh; overflow: clip; background: var(--void); }
+
+/* ---------- top bar ---------- */
+.ex-bar { position: relative; z-index: 20; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0 12px 0 max(16px, env(safe-area-inset-left, 0px)); background: rgba(5, 3, 7, 0.86); border-bottom: 1px solid var(--seam); }
+.ex-sep { width: 1px; height: 22px; margin: 0 6px; background: var(--seam-2); flex: none; }
+.ex-pick { position: relative; z-index: 2; min-width: 0; }
+.ex-bld { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 44px; padding: 0 10px 0 12px; border: 0; border-radius: 12px; background: none; color: var(--bone); cursor: pointer; font: 560 18px/1 var(--display); font-variation-settings: var(--fv); letter-spacing: -0.01em; white-space: nowrap; transition: background 0.2s; }
+.ex-bld span { overflow: hidden; text-overflow: ellipsis; }
+.ex-bld .ex-i { width: 16px; height: 16px; color: var(--dust); transition: transform 0.25s var(--ease); }
+.ex-bld:hover, .ex-bld[aria-expanded="true"] { background: var(--slab); }
+.ex-bld[aria-expanded="true"] .ex-i { transform: rotate(180deg); }
+.ex-menu { position: absolute; top: calc(100% + 6px); left: 0; width: 300px; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: var(--slab-2); box-shadow: inset 0 0 0 1px var(--seam-2), 0 24px 60px -12px rgba(0, 0, 0, 0.85); transform-origin: 20px 0; animation: ex-menu-in 0.18s var(--ease); }
+.ex-menu:focus { outline: none; }
+@keyframes ex-menu-in { from { opacity: 0; transform: scale(0.98) translateY(-4px); } }
+.ex-menu [role="option"] { display: grid; grid-template-columns: 1fr 20px; align-items: center; gap: 2px 10px; min-height: 56px; padding: 8px 12px; border-radius: 11px; cursor: pointer; }
+.ex-menu [role="option"] b { font: 500 15px/1.25 var(--sans); color: var(--bone); }
+.ex-menu [role="option"] span { grid-column: 1; font: 400 12px/1.2 var(--mono); color: var(--ash); }
+.ex-menu [role="option"] .ex-i { grid-row: 1 / 3; grid-column: 2; width: 18px; height: 18px; color: var(--lilac); opacity: 0; }
+.ex-menu [role="option"][aria-selected="true"] .ex-i { opacity: 1; }
+.ex-menu [role="option"]:hover, .ex-menu [role="option"].kb { background: var(--slab-3); }
+.ex-menu .ex-to-plan { margin-top: 4px; border-top: 1px solid var(--seam); border-radius: 0 0 11px 11px; }
+/* a phone's list leads with "Your plan" (its bar has no button for it) */
+.ex-menu .ex-to-plan:first-child { margin: 0 0 4px; border-top: 0; border-bottom: 1px solid var(--seam); border-radius: 11px 11px 0 0; }
+.ex-grow { flex: 1; }
+.ex-tb { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--ash); font: 500 14px/1 var(--sans); white-space: nowrap; cursor: pointer; transition: color 0.2s, background 0.2s, box-shadow 0.2s; }
+.ex-tb:hover { color: var(--bone); background: var(--slab); }
+.ex-tb[aria-pressed="true"] { color: var(--bone); }
+.ex-tb[aria-pressed="true"] .ex-i { color: var(--lilac); }
+.ex-tb[aria-expanded="true"] { color: var(--bone); background: var(--slab-2); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.4); }
+.ex-tb .ex-lbl.wait { visibility: hidden; }
+.ex-tb .lamp { width: 6px; height: 6px; border-radius: 50%; background: var(--slab-3); transition: background 0.2s, box-shadow 0.2s; }
+.ex-tb[aria-pressed="true"] .lamp { background: var(--lilac); box-shadow: 0 0 8px rgba(197, 158, 255, 0.9); }
+.ex-seg { position: relative; display: inline-flex; flex: none; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--seam); }
+.ex-seg button { position: relative; z-index: 1; min-width: 48px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--ash); font: 500 14px/1 var(--sans); cursor: pointer; transition: color 0.2s; }
+.ex-seg button[aria-pressed="true"] { color: var(--bone); }
+.ex-seg .ex-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 9px; background: var(--slab-3); box-shadow: inset 0 0 0 1px var(--seam-2); transition: transform 0.24s var(--ease), width 0.24s var(--ease); }
+.ex-tb.glass { background: rgba(10, 7, 15, 0.84); box-shadow: inset 0 0 0 1px var(--seam-2); color: var(--bone); }
+.ex-tb.glass:hover { box-shadow: inset 0 0 0 1px var(--lilac); }
+.ex-tb.glass[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.55); }
+/* the door to Your plan, right beside the building menu */
+.ex-door { flex: none; color: var(--lilac); }
+.ex-door:hover { color: var(--bone); }
+/* in between, the bar is tight: the door folds to its icon, and the wordmark and its rule make room on both bars, so the
+   building menu and "‹ Simulator" keep the same place */
+@media (max-width: 1180px) and (min-width: 761px) {
+  .ex-door .ex-lbl { display: none; }
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .ex-bar .ex-mark span, .ex-bar .ex-sep { display: none; }
+  .ex-bar .ex-mark { min-width: 44px; justify-content: center; padding-right: 0; }
+  /* ...and the auto camera and "Edit plan" fold to their icons (still named; the lamp still shows the state), so the
+     longest building name shows whole */
+  #ex-auto-btn .ex-lbl, #ex-edit-plan .ex-lbl { display: none; }
+}
+
+/* ---------- the stage: the scene is the page ---------- */
+.ex-stage { --layer-off: 0px; position: relative; z-index: 1; min-height: 0; overflow: clip; isolation: isolate; container-type: inline-size; background: radial-gradient(70% 60% at 42% -10%, rgba(58, 22, 115, 0.34), transparent 70%), radial-gradient(60% 50% at 45% 60%, rgba(144, 70, 255, 0.05), transparent 70%), var(--void); }
+.ex-stage.has-layer { --layer-off: 420px; }
+.ex-scene { position: absolute; top: 0; left: 0; right: var(--scene-r, 0px); bottom: var(--scene-b, 0px); }
+.ex-stage.has-layer .ex-scene { --scene-r: 420px; }
+.ex-scene.in { animation: ex-fade 0.6s ease-out; }
+@keyframes ex-fade { from { opacity: 0; } }
+.ex-scene .scene { width: 100%; height: 100%; }
+
+.ex-hud { position: absolute; z-index: 3; top: 16px; left: 16px; right: calc(var(--layer-off) + 16px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); }
+.ex-hud > * { pointer-events: auto; }
+.ex-hud.off { opacity: 0; transform: translateY(-6px); visibility: hidden; }
+.ex-hud .ex-right { display: inline-flex; gap: 8px; margin-left: auto; }
+
+/* the scene takes the keyboard while the ring is up (Enter starts the fire there): its focus shows as a frame inside
+   its edge, over the picture, and as a halo on the ring (below) */
+body.app .ex-scene:focus-visible { outline: none; }
+.ex-scene:focus-visible::after { content: ""; position: absolute; inset: 3px; z-index: 2; border-radius: 6px; box-shadow: 0 0 0 2px var(--lilac); pointer-events: none; }
+
+/* ---------- the dock ---------- */
+.ex-dock { position: absolute; z-index: 4; bottom: 16px; left: calc((100% - var(--layer-off)) / 2); width: min(780px, calc(100% - var(--layer-off) - 40px)); height: var(--ex-dock-h); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 0 12px 0 10px; border-radius: 18px; background: rgba(14, 9, 20, 0.92); box-shadow: inset 0 0 0 1px var(--seam-2), 0 24px 60px -20px rgba(0, 0, 0, 0.9); transition: left 0.3s var(--ease), width 0.28s var(--ease), height 0.28s var(--ease); }
+/* what is in the box comes in as the box takes its shape (the strip's pieces, or the dock's) */
+.ex-dock > * { animation: arr-in 0.22s ease-out 0.06s backwards; }
+@keyframes arr-in { from { opacity: 0; } }
+
+/* ---------- the start strip (prefix arr-): the same box, while nothing burns ---------- */
+/* one slot: while the strip stands there the stage's dock height is the strip's, so the toast, a phone's sheet and the
+   scene's inset all follow it, and the box morphs between the two heights */
+.ex-stage.quiet { --ex-dock-h: 118px; }
+.ex-dock.arr-strip { --tile: 124px; --hint-w: 262px; width: min(calc(var(--n, 5) * (var(--tile) + 6px) + 24px + var(--hint-w)), calc(100% - var(--layer-off) - 40px)); gap: 0; padding: 8px; align-items: stretch; }
+.arr-row { display: flex; align-items: stretch; gap: 14px; flex: 1; min-width: 0; }
+/* the row slides sideways wherever it is wider than its box (a swipe, a wheel, the keyboard): no bar, and nothing pulls
+   it back, so the tile of the building on screen always shows whole; the tile cut at the edge says there is more */
+.arr-tiles { position: relative; display: flex; gap: 6px; flex: 0 1 auto; min-width: 0; border-radius: 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-right: calc(var(--tile) + 6px); }
+.arr-tiles.arr-lead { scroll-padding: 0 0 0 calc(var(--tile) + 6px); }
+.arr-tiles::-webkit-scrollbar { display: none; }
+.arr-tile { display: flex; flex: 0 0 var(--tile); flex-direction: column; gap: 6px; padding: 6px 6px 7px; border: 0; border-radius: 12px; background: none; color: var(--ash); font: 500 12.5px/1.25 var(--sans); text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+.arr-tile:hover { background: var(--slab); color: var(--bone); }
+.arr-tile[aria-pressed="true"] { background: rgba(124, 58, 237, 0.16); box-shadow: inset 0 0 0 1.5px var(--lilac); color: var(--bone); }
+/* the row clips at its edge, so a tile's focus shows inside its own edge */
+body.app .arr-tile:focus-visible { outline-offset: -2px; border-radius: 12px; }
+.arr-thumb { display: grid; place-items: center; flex: none; height: 52px; border-radius: 8px; background: var(--void); box-shadow: inset 0 0 0 1px var(--seam); overflow: hidden; }
+.arr-thumb img, .arr-thumb canvas { display: block; box-sizing: border-box; width: 100%; height: 100%; padding: 6px; object-fit: contain; opacity: 0.7; transition: opacity 0.2s; }
+/* the samples' drawings are ink on white: turned into light lines on the dark tile */
+.arr-thumb img { filter: invert(1); mix-blend-mode: screen; }
+.arr-tile:hover .arr-thumb img, .arr-tile:hover .arr-thumb canvas, .arr-tile[aria-pressed="true"] .arr-thumb img, .arr-tile[aria-pressed="true"] .arr-thumb canvas { opacity: 0.95; }
+.arr-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.5em; padding: 0 2px; overflow: hidden; }
+.arr-plan { color: var(--lilac); }
+.arr-plan:hover { color: var(--bone); }
+/* "Your plan" stays put at its end of the row (the last tile; the first on a phone) while the buildings slide beside
+   it. Where the row is wider than its box the tile stands on a plate of the box's own colour, which also covers the gap
+   beside it, so nothing shows through; its own shape (hover, focus) is drawn on the plate. */
+.arr-plan { position: sticky; left: 0; right: 0; z-index: 1; }
+.arr-plan::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 12px; transition: background 0.2s; }
+.arr-tiles[data-over] .arr-plan { flex-basis: calc(var(--tile) + 6px); margin-left: -6px; padding-left: 12px; border-radius: 0; background: var(--crypt); }
+.arr-tiles[data-over] .arr-plan::before { left: 6px; }
+.arr-tiles[data-over].arr-lead .arr-plan { margin-left: 0; margin-right: -6px; padding-left: 6px; padding-right: 12px; }
+.arr-tiles[data-over].arr-lead .arr-plan::before { left: 0; right: 6px; }
+.arr-tiles[data-over] .arr-plan:hover::before { background: var(--slab); }
+body.app .arr-tiles[data-over] .arr-plan:focus-visible { outline: none; }
+.arr-tiles[data-over] .arr-plan:focus-visible::before { box-shadow: inset 0 0 0 2px var(--lilac); }
+.arr-plan .arr-thumb { background: none; box-shadow: none; border: 1.5px dashed rgba(197, 158, 255, 0.45); color: var(--lilac); transition: border-color 0.2s; }
+.arr-plan:hover .arr-thumb { border-color: var(--lilac); }
+/* the one line that says what to do, with the same pulsing dot as the ring in the scene */
+.ex-hint { display: flex; align-items: center; justify-content: center; gap: 12px; flex: none; box-sizing: border-box; width: var(--hint-w); margin: 0; padding: 0 8px 0 4px; border-left: 1px solid var(--seam); font: 500 15px/1.2 var(--sans); color: var(--bone); white-space: nowrap; transition: opacity 0.3s; }
+.ex-hint.gone { opacity: 0; }
+.ex-tap { position: relative; width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--pumpkin); box-shadow: 0 0 10px 2px rgba(255, 122, 26, 0.75); }
+.ex-tap i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--pumpkin); animation: ex-ripple 1.6s ease-out infinite; }
+@keyframes ex-ripple { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+/* the strip leaving: its pieces stay for the morph, fading, while the box takes the dock's shape */
+.ex-dock:has(> .arr-out) { overflow: hidden; }
+.arr-row.arr-out { position: absolute; inset: 8px; pointer-events: none; animation: arr-gone 0.16s ease-out forwards; }
+@keyframes arr-gone { to { opacity: 0; } }
+/* the ring on the suggested spot, set into the scene (a label, like the marks) */
+.arr-ring { position: relative; display: block; width: 54px; height: 54px; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--pumpkin), inset 0 0 16px -4px rgba(255, 122, 26, 0.7), 0 0 22px -4px rgba(255, 122, 26, 0.8); animation: arr-in 0.3s ease-out backwards; transition: box-shadow 0.2s; }
+.arr-ring i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--pumpkin); animation: arr-pulse 1.6s ease-out infinite; }
+@keyframes arr-pulse { from { transform: scale(0.75); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.ex-scene:focus-visible .arr-ring { box-shadow: inset 0 0 0 2px var(--pumpkin), inset 0 0 16px -4px rgba(255, 122, 26, 0.7), 0 0 0 3px var(--void), 0 0 0 5px var(--lilac); }
+/* narrower, or beside the open drawer: the line sits above the tiles */
+@media (max-width: 1139px) {
+  .ex-stage.quiet { --ex-dock-h: 152px; }
+  .ex-dock.arr-strip { width: min(calc(var(--n, 5) * (var(--tile) + 6px) + 10px), calc(100% - var(--layer-off) - 40px)); }
+  .arr-row { flex-direction: column-reverse; gap: 4px; }
+  .ex-hint { width: auto; min-height: 30px; padding: 0; border-left: 0; }
+}
+@media (max-width: 1539px) {
+  .ex-stage.quiet.has-layer { --ex-dock-h: 152px; }
+  .ex-stage.has-layer .ex-dock.arr-strip { width: min(calc(var(--n, 5) * (var(--tile) + 6px) + 10px), calc(100% - var(--layer-off) - 40px)); }
+  .ex-stage.has-layer .arr-row { flex-direction: column-reverse; gap: 4px; }
+  .ex-stage.has-layer .ex-hint { width: auto; min-height: 30px; padding: 0; border-left: 0; }
+}
+.ex-play { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--act); color: #fff; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 8px 24px -8px rgba(144, 70, 255, 0.85); transition: transform 0.2s var(--ease), background 0.2s; }
+.ex-play:hover { background: #8B4CF0; }
+.ex-play:active { transform: scale(0.94); }
+.ex-play:disabled { cursor: default; }
+.ex-play svg { width: 18px; height: 18px; }
+.ex-play .i-play { fill: currentColor; stroke: none; }
+.ex-play.busy svg { display: none; }
+.ex-play.busy::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; animation: ex-spin 0.8s linear infinite; }
+@keyframes ex-spin { to { transform: rotate(360deg); } }
+.ex-track { position: relative; flex: 1; min-width: 0; height: 44px; border-radius: 10px; }
+.ex-track:has(input:focus-visible) { outline: 2px solid var(--lilac); outline-offset: 2px; }
+.ex-rail { position: absolute; left: 8px; right: 8px; top: 26px; height: 4px; border-radius: 4px; background: rgba(242, 234, 248, 0.12); }
+.ex-rail i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); border-radius: 4px; background: linear-gradient(90deg, rgba(197, 158, 255, 0.55), var(--lilac)); }
+.ex-marks, .ex-knobs { position: absolute; left: 8px; right: 8px; top: 0; bottom: 0; pointer-events: none; }
+.ex-mk { position: absolute; left: var(--at); transform: translateX(-50%); }
+.ex-mk.ign { top: 23px; width: 10px; height: 10px; border-radius: 50%; background: var(--pumpkin); box-shadow: 0 0 8px rgba(255, 122, 26, 0.9); }
+.ex-mk.loss { top: 9px; width: 2px; height: 11px; border-radius: 2px; background: rgba(255, 143, 163, 0.38); transition: background 0.2s, box-shadow 0.2s; }
+.ex-mk.loss.past { background: var(--rose); box-shadow: 0 0 6px rgba(255, 143, 163, 0.8); }
+.ex-mk.loss.lit { top: 6px; height: 15px; background: #fff; }
+.ex-mk.jam { top: 10px; width: 9px; height: 9px; background: var(--candle); transform: translateX(-50%) rotate(45deg); }
+.ex-mk.out { top: 6px; width: 3px; height: 16px; border-radius: 2px; background: var(--ecto); box-shadow: 0 0 8px rgba(182, 243, 106, 0.9); }
+.ex-knob { position: absolute; top: 21px; left: var(--p, 0%); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.55), 0 2px 8px rgba(0, 0, 0, 0.7); }
+.ex-track input { position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: pointer; }
+.ex-track input:disabled { cursor: default; }
+.ex-time { min-width: 86px; font: 400 13px var(--mono); color: var(--ash); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.ex-time b { font-weight: 400; color: var(--bone); }
+.ex-speed { display: inline-flex; flex: none; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--seam); }
+.ex-speed button { min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 11px; background: none; color: var(--ash); font: 400 13px var(--mono); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.ex-speed button[aria-pressed="true"] { color: var(--bone); background: var(--slab-3); box-shadow: inset 0 0 0 1px var(--seam-2); }
+.ex-speed button:hover { color: var(--bone); }
+
+/* ---------- the one floating layer ---------- */
+.ex-layer { position: absolute; z-index: 5; top: 16px; right: 16px; bottom: 16px; width: var(--ex-layer-w); display: flex; flex-direction: column; border-radius: 20px; background: var(--crypt); box-shadow: inset 0 0 0 1px var(--seam-2), 0 40px 100px -40px rgba(0, 0, 0, 0.95), 0 0 80px -50px rgba(144, 70, 255, 0.6); overflow: clip; animation: ex-layer-in 0.26s var(--ease); }
+@keyframes ex-layer-in { from { opacity: 0; transform: translateX(18px); } }
+.ex-grab { display: none; }
+.ex-lh { display: flex; align-items: flex-start; gap: 6px; padding: 14px 10px 6px 20px; }
+.ex-lh .ex-title { flex: 1; padding-top: 9px; }
+.ex-lh .ex-title .turn { color: var(--ash); }
+.ex-title .lost { color: var(--rose); }
+.ex-title .ok { color: var(--ecto); }
+.ex-ib { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ash); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.ex-ib:hover { color: var(--bone); background: var(--slab-2); }
+.ex-lb { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 6px 20px 20px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--slab-3) transparent; }
+.ex-opts { display: grid; gap: 8px; }
+.ex-opt { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--slab); box-shadow: inset 0 0 0 1px var(--seam); color: var(--bone); font: 500 15px var(--sans); text-align: left; cursor: pointer; transition: box-shadow 0.2s, background 0.2s; }
+.ex-opt .ex-i { color: var(--ash); }
+.ex-opt .dot { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--seam-2); transition: box-shadow 0.2s; }
+.ex-opt[aria-pressed="true"] { background: rgba(124, 58, 237, 0.16); box-shadow: inset 0 0 0 1.5px var(--lilac); }
+.ex-opt[aria-pressed="true"] .ex-i { color: var(--lilac); }
+.ex-opt[aria-pressed="true"] .dot { box-shadow: inset 0 0 0 5px var(--lilac); }
+.ex-opt:hover { box-shadow: inset 0 0 0 1px var(--seam-2); }
+.ex-opt[aria-pressed="true"]:hover { box-shadow: inset 0 0 0 1.5px var(--lilac); }
+
+
+/* ---------- the one toast ---------- */
+.ex-toast { position: absolute; z-index: 7; left: calc((100% - var(--layer-off)) / 2); bottom: calc(var(--ex-dock-h) + 30px); display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(520px, calc(100vw - 32px)); min-height: 52px; padding: 6px 6px 6px 16px; border-radius: 15px; background: var(--slab-3); box-shadow: inset 0 0 0 1px var(--seam-2), 0 18px 44px -12px rgba(0, 0, 0, 0.9); overflow: hidden; opacity: 0; transform: translate(-50%, 10px); visibility: hidden; pointer-events: none; transition: opacity 0.24s, transform 0.24s var(--ease), visibility 0s 0.24s; }
+.ex-toast.on { opacity: 1; transform: translate(-50%, 0); visibility: visible; pointer-events: auto; transition: opacity 0.24s, transform 0.24s var(--ease), visibility 0s; }
+/* on the simulator it rides the box under it: when the strip becomes the dock, the toast comes down with it */
+.ex-stage .ex-toast.on { transition: opacity 0.24s, transform 0.24s var(--ease), visibility 0s, bottom 0.28s var(--ease); }
+.ex-toast.solo { padding-right: 16px; }
+.ex-toast .msg { font: 500 14px/1.35 var(--sans); color: var(--bone); }
+.ex-toast .tic { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-left: -6px; border-radius: 50%; background: rgba(197, 158, 255, 0.14); color: var(--lilac); }
+.ex-toast .tic .ex-i { width: 15px; height: 15px; }
+.ex-toast.warn .tic { background: rgba(255, 122, 26, 0.14); color: var(--ember); }
+.ex-toast .undo { flex: none; min-width: 64px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: none; color: var(--lilac); font: 600 14px var(--sans); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.ex-toast .undo:hover { background: rgba(124, 58, 237, 0.2); color: var(--bone); }
+.ex-toast .undo.done { color: var(--ecto); cursor: default; background: none; }
+.ex-toast .drain { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lilac); transform-origin: 0 50%; opacity: 0.8; }
+.ex-toast.on .drain.run { animation: ex-drain 5.2s linear forwards; }
+.ex-toast.on .drain.run.fin { animation-duration: 1.4s; }
+.ex-toast.on:hover .drain.run:not(.fin), .ex-toast.on:focus-within .drain.run:not(.fin) { animation-play-state: paused; }
+@keyframes ex-drain { to { transform: scaleX(0); } }
+
+/* ---------- footer: the disclaimer, verbatim, on every screen ---------- */
+.ex-foot { position: relative; z-index: 6; display: flex; align-items: center; min-height: var(--ex-foot-h); margin: 0; padding: 6px max(18px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--seam); background: var(--void); font: 400 12px/1.4 var(--sans); color: var(--dust); }
+.ex-foot b { font-weight: 500; color: var(--ash); }
+
+/* ---------- phone: icons in the bar, the dock at the bottom, the layer as a bottom sheet ---------- */
+@media (max-width: 760px) {
+  :root, body.app { --ex-bar-h: 56px; --ex-dock-h: 60px; --ex-foot-h: 64px; }
+  .ex-bar { gap: 2px; padding: 0 6px 0 max(10px, env(safe-area-inset-left, 0px)); }
+  .ex-mark span, .ex-sep, .ex-tb .ex-lbl, .ex-tb .lamp, .ex-door { display: none; }
+  /* Your plan's bar is a little looser: "‹ Simulator" still starts where the building menu does */
+  .plan-bar .plan-back { margin-left: -2px; }
+  .ex-mark { min-width: 44px; justify-content: center; padding-right: 0; }
+  .ex-bld { max-width: 46vw; padding: 0 6px 0 8px; font-size: 16px; }
+  .ex-menu { left: -40px; width: min(300px, calc(100vw - 20px)); }
+  .ex-tb { padding: 0 10px; }
+  /* the bar's 3D / Top folds to one button that switches; any other two-way control keeps both its buttons */
+  .ex-bar .ex-seg { box-shadow: none; }
+  .ex-bar .ex-seg .ex-pill, .ex-bar .ex-seg button[aria-pressed="false"] { display: none; }
+  .ex-bar .ex-seg button[aria-pressed="true"] { min-width: 44px; padding: 0 8px; background: var(--slab-2); box-shadow: inset 0 0 0 1px var(--seam-2); }
+  .ex-stage.has-layer { --layer-off: 0px; }
+  .ex-stage.has-layer .ex-scene { --scene-r: 0px; }
+  .ex-stage.has-sheet:not(.sheet-full) .ex-scene { --scene-b: calc(var(--ex-dock-h) + 22px + var(--sheet-h)); }
+  .ex-hud { top: 10px; left: 10px; right: 10px; gap: 6px; }
+  .ex-read { padding: 9px 11px 0; }
+  .ex-read b { font-size: 19px; }
+  .ex-read.tm { display: inline-flex; }
+  .ex-chips { margin-left: 0; }
+  .ex-chip { padding: 5px 9px 5px 8px; font-size: 12px; }
+  .ex-hud .ex-right { margin-left: 0; }
+  .ex-dock { left: 50%; bottom: 8px; width: calc(100% - 16px); gap: 6px; padding: 0 6px; border-radius: 16px; }
+  .ex-time { display: none; }
+  /* the strip on a phone: the line, then one row of tiles to swipe (the next tile peeks in at the edge) */
+  .ex-stage.quiet, .ex-stage.quiet.has-layer { --ex-dock-h: 146px; }
+  .ex-dock.arr-strip, .ex-stage.has-layer .ex-dock.arr-strip { width: calc(100% - 16px); padding: 6px; }
+  .arr-row.arr-out { inset: 6px; }
+  .ex-hint { font-size: 14px; }
+  .arr-ring { width: 46px; height: 46px; }
+  .ex-stage { --sheet-h: 204px; }
+  .ex-stage.sheet-fit { --sheet-h: 380px; }
+  .ex-stage.sheet-full { --sheet-h: calc(100% - 82px - var(--ex-dock-h)); }
+  .ex-layer { top: auto; left: 0; right: 0; bottom: calc(var(--ex-dock-h) + 14px); width: auto; height: var(--sheet-h); max-height: calc(100% - 70px - var(--ex-dock-h)); border-radius: 20px 20px 0 0; animation: ex-sheet-in 0.26s var(--ease); transition: height 0.26s var(--ease), bottom 0.28s var(--ease); }
+  @keyframes ex-sheet-in { from { opacity: 0; transform: translateY(24px); } }
+  .ex-grab { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 100%; height: 44px; min-height: 44px; margin-bottom: -16px; padding: 0 0 12px; border: 0; background: none; cursor: pointer; }
+  .ex-grab::before { content: ""; width: 40px; height: 4px; border-radius: 4px; background: var(--seam-2); }
+  .ex-lh { padding-top: 0; }
+  .ex-toast { left: 50%; bottom: var(--toast-b, calc(var(--ex-dock-h) + 22px)); max-width: calc(100vw - 24px); }
+  .ex-stage.has-sheet:not(.sheet-full) .ex-toast { --toast-b: calc(var(--ex-dock-h) + 26px + var(--sheet-h)); }
+  .ex-foot { padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); font-size: 11px; line-height: 1.35; }
+  /* while the building stands quiet, a sheet (who's inside) takes the strip's place instead of sitting on top of it:
+     the scene keeps its room, and the strip is back when the sheet closes */
+  .ex-stage.quiet.has-sheet .ex-dock { visibility: hidden; }
+  .ex-stage.quiet.has-sheet .ex-layer { bottom: 8px; max-height: calc(100% - 78px); }
+  .ex-stage.quiet.has-sheet:not(.sheet-full) .ex-scene { --scene-b: calc(var(--sheet-h) + 16px); }
+  .ex-stage.quiet.has-sheet:not(.sheet-full) .ex-toast { --toast-b: calc(var(--sheet-h) + 20px); }
+  .ex-stage.quiet.sheet-full { --sheet-h: calc(100% - 90px); }
+}
+/* ---------- a short stage (a phone held on its side): a short strip ---------- */
+/* One low row, the dock's height, so the whole building shows above it and the ring is never under it: each tile is its
+   drawing beside its name, and the line stands beside the row. "Your plan" stays put at its end of the row, as
+   everywhere. It goes by the window's height alone (500 px or less): upright phones and desktop windows of an
+   ordinary height are taller, and do not change. */
+@media (max-height: 500px) {
+  .ex-stage.quiet, .ex-stage.quiet.has-layer { --ex-dock-h: 60px; }
+  .ex-dock.arr-strip, .ex-stage.has-layer .ex-dock.arr-strip { --tile: 158px; --hint-w: 232px; width: min(calc(var(--n, 5) * (var(--tile) + 6px) + 20px + var(--hint-w)), calc(100% - var(--layer-off) - 40px)); padding: 8px; }
+  .arr-row, .ex-stage.has-layer .arr-row { flex-direction: row; gap: 10px; }
+  .arr-tile { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; padding: 4px 6px 4px 4px; font-size: 12px; }
+  .arr-thumb { width: 42px; height: 34px; border-radius: 7px; }
+  .arr-thumb img, .arr-thumb canvas { padding: 3px; }
+  .arr-name { min-height: 0; padding: 0; }
+  .arr-tiles[data-over] .arr-plan { padding-left: 10px; }
+  .arr-tiles[data-over].arr-lead .arr-plan { padding-left: 4px; padding-right: 12px; }
+  .ex-hint, .ex-stage.has-layer .ex-hint { width: var(--hint-w); min-height: 0; gap: 10px; padding: 0 4px 0 6px; border-left: 1px solid var(--seam); font-size: 14px; }
+}
+@media (max-height: 500px) and (max-width: 760px) {
+  .ex-dock.arr-strip, .ex-stage.has-layer .ex-dock.arr-strip { width: calc(100% - 16px); padding: 6px; }
+}
+/* ...and beside the open drawer there is no room for the line beside the row: it goes above, and the tiles are their
+   names alone, narrow enough for the tile of the building on screen to show whole beside "Your plan" */
+@media (max-height: 500px) and (min-width: 761px) {
+  .ex-stage.quiet.has-layer { --ex-dock-h: 92px; }
+  .ex-stage.has-layer .ex-dock.arr-strip { --tile: 124px; width: min(calc(var(--n, 5) * (var(--tile) + 6px) + 10px), calc(100% - var(--layer-off) - 40px)); }
+  .ex-stage.has-layer .arr-row { flex-direction: column-reverse; gap: 4px; }
+  .ex-stage.has-layer .arr-tile { padding: 4px 8px; }
+  .ex-stage.has-layer .arr-thumb { display: none; }
+  .ex-stage.has-layer .arr-tiles[data-over] .arr-plan { padding-left: 14px; }
+  .ex-stage.has-layer .ex-hint { width: auto; min-height: 28px; padding: 0; border-left: 0; }
+}
+/* the narrowest phones: the live counts keep their place on a row of their own, a little tighter */
+@media (max-width: 380px) {
+  .ex-chips { flex-basis: 100%; gap: 5px; }
+  .ex-chip { padding: 5px 8px 5px 7px; gap: 6px; }
+}
+
+/* ---------- reduced motion: state still changes, nothing travels ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ex-tap i, .ex-play.busy::after, .ex-roll, .ex-pop, .ex-jolt, .ex-plus, .ex-menu, .ex-layer, .ex-scene.in, .ex-toast.on .drain.run, .ex-dock > *, .arr-ring, .arr-ring i { animation: none !important; }
+  .ex-plus { display: none; }
+  /* the strip and the dock simply swap; the ring stands still */
+  .arr-ring i { display: none; }
+  .ex-hint, .ex-hud, .ex-dock, .ex-toast, .ex-seg .ex-pill, .ex-layer, .ex-bld .ex-i, .ex-mark .door, .ex-mark .spill, .arr-tile, .arr-thumb img, .arr-thumb canvas, .arr-ring { transition: none !important; }
+}
+
+/* ================= Simulate (part 2, prefix sim-): the results layer, the scene's stamps and marks ================= */
+
+/* a view of the layer: its header, a scroll, and its actions pinned at the foot */
+.sim-sec { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.ex-lh.sim-back { padding-left: 8px; }
+.ex-lh .sim-kick { flex: 1; margin: 0; padding-top: 10px; font: 500 18px/1.3 var(--display); font-variation-settings: var(--fv-calm); color: var(--ash); }
+.sim-scroll { gap: 0; padding: 0 0 12px; scrollbar-gutter: stable; }
+.sim-foot { padding: 14px 20px 18px; border-top: 1px solid var(--seam); background: linear-gradient(180deg, rgba(23, 16, 33, 0.6), transparent); }
+.sim-foot h3 { margin: 0 0 10px; font: 500 16px/1.3 var(--display); font-variation-settings: var(--fv-calm); color: var(--ash); }
+.sim-stack { display: grid; gap: 8px; }
+.ex-btn.sim-wide { width: 100%; justify-content: flex-start; }
+.ex-btn.sim-wide .arr { margin-left: auto; color: var(--ash); }
+.ex-btn.pri.sim-wide .arr { color: inherit; }
+.sim-fire { display: inline-flex; color: var(--pumpkin); }
+.ex-btn.line .sim-fire .ex-i { color: var(--pumpkin); }
+
+/* the run: one big number that counts with the playhead, the causes, then the people */
+.sim-tally { display: flex; align-items: flex-end; gap: 14px; margin: 2px 0 0; padding: 0 20px; }
+.sim-tally b { display: inline-block; font: 640 76px/0.86 var(--display); font-variation-settings: var(--fv-big); letter-spacing: -0.035em; color: var(--rose); text-shadow: 0 0 32px rgba(255, 143, 163, 0.45); font-variant-numeric: tabular-nums; }
+.sim-tally > span { padding-bottom: 5px; font: 400 19px/1.2 var(--display); font-variation-settings: var(--fv-calm); color: var(--bone); }
+.sim-tally > span em { font-style: normal; color: var(--ash); }
+.sim-tally .sim-all { padding: 6px 0 0; font: 560 34px/1.1 var(--display); font-variation-settings: var(--fv); color: var(--ecto); text-shadow: 0 0 26px rgba(182, 243, 106, 0.35); }
+.sim-lastout { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 0; padding: 0 20px; font: 400 14px var(--sans); color: var(--ash); }
+.sim-lastout b { font: 560 22px/1 var(--display); font-variation-settings: var(--fv); color: var(--ecto); font-variant-numeric: tabular-nums; }
+.sim-czs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px 4px; }
+.sim-cz { animation: sim-in 0.3s var(--ease) backwards; animation-delay: calc(var(--k, 0) * 60ms); }
+@keyframes sim-in { from { opacity: 0; transform: translateY(6px); } }
+.sim-people { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--seam); }
+.sim-who { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 3px 12px; width: 100%; min-height: 66px; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--seam); background: none; color: var(--bone); text-align: left; cursor: pointer; transition: background 0.2s; font: inherit; }
+.sim-who:hover { background: linear-gradient(90deg, rgba(144, 70, 255, 0.1), transparent 80%); }
+.sim-who[aria-pressed="true"] { background: rgba(144, 70, 255, 0.14); }
+.sim-who .nm { font: 500 15px/1.3 var(--sans); color: var(--bone); }
+.sim-who .tm { font: 400 13px var(--mono); color: var(--ash); }
+.sim-who .cl { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font: 400 13.5px/1.4 var(--sans); color: var(--ash); }
+.sim-who .cl i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.sim-who .pl { grid-column: 1 / -1; font: 400 13px/1.4 var(--sans); color: var(--dust); }
+.sim-who.in { animation: sim-row-in 0.3s var(--ease); }
+@keyframes sim-row-in { from { opacity: 0; transform: translateY(-10px); background: rgba(255, 143, 163, 0.16); } 60% { background: rgba(255, 143, 163, 0.1); } }
+
+/* twelve crowds */
+.sim-prog { display: flex; align-items: center; gap: 12px; padding: 6px 12px 6px 20px; }
+.sim-line { flex: 1; height: 4px; border-radius: 4px; background: var(--slab-3); overflow: hidden; }
+.sim-line i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--kiro), var(--lilac)); transition: width 0.24s var(--ease); }
+.sim-prog .n { font: 400 13px var(--mono); color: var(--bone); white-space: nowrap; }
+.sim-idle { padding: 4px 20px 0; }
+.sim-stopped { margin: 4px 0 14px; font: 400 15px/1.45 var(--sans); color: var(--ash); }
+.sim-sum { margin: 10px 0 0; padding: 0 20px; font: 400 19px/1.35 var(--display); font-variation-settings: var(--fv-calm); color: var(--bone); }
+.sim-sum b { font: 640 34px/1 var(--display); font-variation-settings: var(--fv); color: var(--rose); font-variant-numeric: tabular-nums; }
+.sim-sum2 { margin: 6px 0 0; padding: 0 20px; font: 400 13px/1.4 var(--mono); color: var(--ash); }
+.sim-crowds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 14px 20px 4px; }
+.sim-crowd { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--slab); box-shadow: inset 0 0 0 1px var(--seam); overflow: hidden; cursor: pointer; font: 400 14px var(--mono); color: var(--bone); transition: box-shadow 0.2s; }
+.sim-crowd .bar { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w, 0%); background: linear-gradient(90deg, rgba(255, 143, 163, 0.1), rgba(255, 143, 163, 0.28)); box-shadow: inset -2px 0 0 var(--rose); transform-origin: 0 50%; }
+.sim-crowd.landed .bar { animation: sim-grow 0.32s var(--ease); }
+@keyframes sim-grow { from { transform: scaleX(0); } }
+.sim-crowd b { position: relative; font-weight: 400; }
+.sim-crowd.worst .bar { background: linear-gradient(90deg, rgba(255, 77, 106, 0.18), rgba(255, 77, 106, 0.45)); box-shadow: inset -2px 0 0 var(--red); }
+.sim-crowd.worst b { color: #FFB3C0; }
+.sim-crowd.wait, .sim-crowd:disabled { cursor: default; color: var(--ash); }
+.sim-crowd.cur { box-shadow: inset 0 0 0 2px var(--lilac); }
+.sim-crowd:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--lilac); }
+.sim-crowd .rp { position: relative; margin-right: auto; display: inline-flex; color: var(--lilac); opacity: 0; transition: opacity 0.2s; }
+.sim-crowd .rp .ex-i { width: 16px; height: 16px; }
+.sim-crowd:not(:disabled):hover .rp, .sim-crowd.cur .rp, .sim-crowd:focus-visible .rp { opacity: 1; }
+.sim-chokes { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--seam); }
+.sim-choke { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 2px 12px; width: 100%; min-height: 60px; padding: 10px 20px; border: 0; border-bottom: 1px solid var(--seam); background: none; color: var(--bone); text-align: left; cursor: pointer; font: inherit; animation: sim-in 0.3s var(--ease) backwards; animation-delay: calc(var(--k, 0) * 80ms); }
+.sim-choke:hover, .sim-choke:focus-visible, .sim-choke.lit { background: linear-gradient(90deg, rgba(144, 70, 255, 0.1), transparent 80%); }
+.sim-choke .k { grid-row: 1 / 3; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--void); box-shadow: inset 0 0 0 2px var(--rose), 0 0 12px rgba(255, 143, 163, 0.5); font: 500 13px var(--mono); color: var(--bone); }
+.sim-choke .pl { font: 500 14px/1.35 var(--sans); color: var(--bone); }
+.sim-choke .cl { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 400 13px var(--sans); color: var(--ash); }
+.sim-choke .cl span { display: inline-flex; align-items: center; gap: 7px; }
+.sim-choke .cl i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+
+/* the worst place, and the fixes */
+.sim-sofar { margin: 10px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--seam); }
+.sim-sofar li { display: flex; align-items: baseline; gap: 12px; min-height: 48px; padding: 12px 20px; border-bottom: 1px solid var(--seam); font: 400 14.5px/1.3 var(--sans); color: var(--ash); }
+.sim-sofar li b { margin-left: auto; font: 400 15px var(--mono); color: var(--ash); font-variant-numeric: tabular-nums; }
+.sim-sofar li.lead { font: 560 19px/1.25 var(--display); font-variation-settings: var(--fv); color: var(--bone); }
+.sim-sofar li.lead b { font: 640 28px/1 var(--display); font-variation-settings: var(--fv); color: var(--rose); text-shadow: 0 0 18px rgba(255, 143, 163, 0.45); }
+.sim-found { padding: 4px 20px 0; }
+.sim-place { margin: 0; font: 560 26px/1.15 var(--display); font-variation-settings: var(--fv); letter-spacing: -0.015em; color: var(--bone); }
+body.app .sim-place:focus, body.app .sim-sum:focus { outline: none; }
+.sim-avg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 8px 0 0; }
+.sim-avg b { font: 640 64px/0.9 var(--display); font-variation-settings: var(--fv-big); letter-spacing: -0.03em; color: var(--rose); text-shadow: 0 0 30px rgba(255, 143, 163, 0.45); font-variant-numeric: tabular-nums; }
+.sim-avg span { font: 400 18px/1.2 var(--display); font-variation-settings: var(--fv-calm); color: var(--ash); }
+.sim-avg s { font: 500 30px/1 var(--display); font-variation-settings: var(--fv); color: var(--dust); text-decoration-thickness: 3px; text-decoration-color: var(--rose); }
+.sim-avg .to { font: 400 24px/1 var(--sans); color: var(--dust); }
+.sim-now { margin: 8px 0 0; font: 400 14px/1.45 var(--sans); color: var(--ash); }
+.sim-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.sim-acts .ex-btn { min-height: 44px; padding: 0 14px; }
+.sim-cmp button { min-width: 64px; }
+.sim-cmp button[aria-pressed="true"] { background: var(--slab-3); box-shadow: inset 0 0 0 1px var(--seam-2); border-radius: 11px; }
+.sim-fixes { margin-top: 18px; padding: 16px 0 6px; border-top: 1px solid var(--seam); }
+.sim-salt { display: inline-flex; gap: 4px; }
+.sim-salt i { width: 7px; height: 7px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 6px rgba(242, 234, 248, 0.55); transition: background 0.24s, box-shadow 0.24s, transform 0.24s var(--ease); }
+.sim-salt i.off { background: var(--slab-3); box-shadow: none; transform: scale(0.8); }
+.sim-salt i.spend { animation: sim-spend 0.32s var(--ease); }
+@keyframes sim-spend { 0% { transform: scale(1.8); background: var(--lilac); box-shadow: 0 0 10px 2px rgba(197, 158, 255, 0.9); } }
+.sim-budget { display: flex; align-items: center; height: 20px; margin-bottom: 12px; }
+.sim-budget .sim-salt i { width: 9px; height: 9px; }
+.sim-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sim-tool { display: flex; flex-direction: column; align-items: center; gap: 7px; min-height: 92px; padding: 12px 6px 11px; border: 0; border-radius: 14px; background: var(--slab); box-shadow: inset 0 0 0 1px var(--seam); color: var(--bone); font: 500 13.5px/1.2 var(--sans); cursor: pointer; transition: box-shadow 0.2s, background 0.2s, transform 0.2s var(--ease); }
+.sim-tool .ex-i { width: 24px; height: 24px; color: var(--lilac); }
+.sim-tool[data-k="exitSign"] .ex-i { color: var(--ecto); }
+.sim-tool:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--seam-2); transform: translateY(-2px); }
+.sim-tool[aria-pressed="true"] { background: rgba(124, 58, 237, 0.18); box-shadow: inset 0 0 0 1.5px var(--lilac), 0 0 28px -10px rgba(197, 158, 255, 0.9); }
+.sim-tool:disabled { opacity: 0.42; cursor: default; }
+.sim-tool .sim-salt i { width: 6px; height: 6px; }
+.sim-placed { margin: 14px 0 0; padding: 0; list-style: none; }
+.sim-fix { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 44px 44px; align-items: center; gap: 4px 10px; min-height: 56px; padding: 4px 0; border-top: 1px solid var(--seam); animation: sim-in 0.3s var(--ease); }
+.sim-fix > .ex-i { width: 20px; height: 20px; color: var(--lilac); }
+.sim-fix[data-k="exitSign"] > .ex-i { color: var(--ecto); }
+.sim-fix .pl { font: 400 14px/1.35 var(--sans); color: var(--bone); }
+.sim-fix .sim-salt i { width: 6px; height: 6px; }
+.sim-fix.moving { background: rgba(124, 58, 237, 0.12); border-radius: 10px; }
+.sim-fix [data-act="move"][aria-pressed="true"] { color: var(--lilac); background: var(--slab-2); }
+.ex-ib:disabled { opacity: 0.35; cursor: default; }
+.sim-again { margin-top: 14px; }
+/* busy or nothing to search: it looks switched off and keeps the keyboard's focus (aria-disabled, never disabled) */
+.ex-btn.pri.sim-again[aria-disabled="true"] { background: var(--slab-3); color: var(--ash); box-shadow: inset 0 0 0 1px var(--seam); cursor: default; transform: none; }
+.ex-btn.sim-again[aria-disabled="true"]:hover .arr { transform: none; }
+.sim-acts [aria-disabled="true"] { cursor: default; }
+
+/* the phone's strip while a fix is armed */
+.sim-placing { display: flex; align-items: center; gap: 10px; height: 100%; padding: 0 8px 0 16px; }
+.sim-placing .what { display: inline-flex; align-items: center; gap: 10px; font: 500 15px var(--sans); color: var(--bone); }
+.sim-placing .what .ex-i { color: var(--lilac); }
+.sim-placing .sim-salt { margin-left: auto; }
+
+/* in the scene: tags, numbered marks, the stamp, the fixes */
+.sim-tag { width: max-content; transform: translate(-50%, calc(-100% - 12px)); display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 10px; background: rgba(23, 16, 33, 0.94); box-shadow: inset 0 0 0 1px var(--seam-2), 0 10px 26px -10px rgba(0, 0, 0, 0.9); font: 500 13px/1.2 var(--sans); color: var(--bone); white-space: nowrap; animation: sim-tag-in 0.22s var(--ease); }
+.sim-tag span { font: 400 12px var(--mono); color: var(--ash); }
+.sim-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--rose)); box-shadow: 0 0 8px var(--c, var(--rose)); }
+.sim-tag.ctag { transform: translate(18px, -50%); }
+@keyframes sim-tag-in { from { opacity: 0; } }
+.sim-mark { display: grid; place-items: center; width: 26px; height: 26px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(5, 3, 7, 0.86); box-shadow: inset 0 0 0 2px var(--rose), 0 0 12px rgba(255, 143, 163, 0.5); font: 500 13px var(--mono); color: var(--bone); transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+.sim-mark.lit { transform: translate(-50%, -50%) scale(1.25); background: var(--rose); color: var(--void); box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.25), 0 0 22px rgba(255, 143, 163, 0.9); }
+.sim-stamp { position: relative; width: max-content; transform: translate(-50%, -50%) rotate(-7deg); display: inline-flex; align-items: baseline; padding: 6px 12px 7px; border-radius: 12px; background: rgba(5, 3, 7, 0.72); box-shadow: inset 0 0 0 2.5px var(--rose), 0 0 34px -6px rgba(255, 143, 163, 0.6); color: var(--rose); white-space: nowrap; }
+.sim-stamp b { font: 640 34px/1 var(--display); font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 144; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(255, 143, 163, 0.55); }
+.sim-stamp::after { content: ""; position: absolute; inset: -3px; border-radius: 14px; border: 2px solid var(--rose); opacity: 0; pointer-events: none; }
+.sim-stamp.land { animation: sim-stamp 0.55s var(--ease-land) backwards; }
+.sim-stamp.land::after { animation: sim-shock 0.7s ease-out 0.12s backwards; }
+.sim-stamp.late, .sim-stamp.late::after { animation-delay: 0.52s, 0.64s; }
+.sim-stamp.cold { box-shadow: inset 0 0 0 2px rgba(185, 174, 199, 0.5); color: var(--dust); animation: none; }
+.sim-stamp.cold b { text-shadow: none; text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--rose); }
+@keyframes sim-stamp { 0% { transform: translate(-50%, -50%) scale(1.6) rotate(-14deg); opacity: 0; } 55% { transform: translate(-50%, -50%) scale(0.92) rotate(-6deg); opacity: 1; } 100% { transform: translate(-50%, -50%) rotate(-7deg); } }
+@keyframes sim-shock { from { opacity: 0.95; transform: scale(0.9); } to { opacity: 0; transform: scale(1.7); } }
+.sim-badge { position: relative; display: grid; place-items: center; width: 30px; height: 30px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(14, 9, 20, 0.92); box-shadow: inset 0 0 0 2px var(--lilac), 0 0 16px rgba(197, 158, 255, 0.55); color: var(--lilac); animation: sim-drop 0.34s var(--ease-land); }
+.sim-badge.out { box-shadow: inset 0 0 0 2px var(--ecto), 0 0 16px rgba(182, 243, 106, 0.55); color: var(--ecto); }
+.sim-badge .ex-i { width: 16px; height: 16px; }
+.sim-badge::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid currentColor; opacity: 0; animation: sim-ring 0.45s ease-out 0.24s; }
+@keyframes sim-drop { from { transform: translate(-50%, -160%) scale(1.3); opacity: 0; } 70% { transform: translate(-50%, -45%) scale(0.95); opacity: 1; } }
+@keyframes sim-ring { from { opacity: 0.9; transform: scale(0.8); } to { opacity: 0; transform: scale(2.6); } }
+
+/* the burst where a fire was started, and the stage's flush and shake */
+.sim-bursts { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.sim-burst { position: absolute; width: 0; height: 0; }
+.sim-burst .r1, .sim-burst .r2 { position: absolute; left: -16px; top: -10px; width: 32px; height: 20px; border-radius: 50%; border: 2px solid rgba(255, 176, 102, 0.9); animation: sim-burst-ring 0.7s ease-out forwards; }
+.sim-burst .r2 { animation-delay: 0.1s; border-color: rgba(255, 122, 26, 0.75); }
+.sim-burst .sp { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #FFD08A; box-shadow: 0 0 8px rgba(255, 140, 50, 0.9); animation: sim-spark 0.62s ease-out forwards; }
+@keyframes sim-burst-ring { from { transform: scale(0.4); opacity: 1; } to { transform: scale(6); opacity: 0; } }
+@keyframes sim-spark { from { transform: rotate(var(--a)) translateX(4px); opacity: 1; } to { transform: rotate(var(--a)) translateX(var(--d)) translateY(10px); opacity: 0; } }
+.sim-flash { position: absolute; inset: 0; background: radial-gradient(120% 90% at var(--fx) var(--fy), transparent 40%, rgba(255, 122, 26, 0.28)); opacity: 0; animation: sim-flash 0.6s ease-out; }
+@keyframes sim-flash { 15% { opacity: 1; } to { opacity: 0; } }
+.ex-stage.sim-shake { animation: sim-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes sim-shake { 10%, 90% { transform: translate(-1px, 0); } 20%, 80% { transform: translate(2px, 1px); } 30%, 50%, 70% { transform: translate(-3px, -1px); } 40%, 60% { transform: translate(3px, 1px); } }
+
+@media (max-width: 760px) {
+  .sim-tally b { font-size: 60px; }
+  .sim-tally > span { font-size: 17px; }
+  .sim-czs { padding-top: 12px; }
+  .sim-avg b { font-size: 52px; }
+  .ex-stage.sheet-placing { --sheet-h: 76px; }
+  .ex-stage.sheet-placing .ex-scene { --scene-b: calc(var(--ex-dock-h) + 22px + 76px); }
+  .ex-stage.sheet-placing .ex-toast { --toast-b: calc(var(--ex-dock-h) + 26px + 76px); }
+  .ex-layer .sim-sec { overflow-y: auto; overscroll-behavior: contain; }
+  .ex-layer .sim-scroll { flex: none; overflow: visible; min-height: auto; }
+  .sim-foot { background: none; }
+  .sim-tag.ctag { transform: translate(-50%, calc(-100% - 18px)); }
+  .sim-stamp { padding: 4px 9px 5px; }
+  .sim-stamp b { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-cz, .sim-who.in, .sim-crowd.landed .bar, .sim-choke, .sim-fix, .sim-salt i.spend, .sim-tag, .sim-stamp.land, .sim-stamp.land::after, .sim-badge, .sim-badge::after, .sim-burst *, .sim-flash, .ex-stage.sim-shake { animation: none !important; }
+  .sim-line i, .sim-mark, .sim-tool { transition: none !important; }
+}
+
+/* ================= Your plan (part 3, prefix plan-): drop it in, what it found, fix and run ================= */
+
+/* the bar: back to the simulator, the three steps, the plan chip and Run */
+.plan-bar [hidden], .plan-stage [hidden] { display: none !important; }
+.plan-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px 0 8px; border: 0; border-radius: 10px; background: none; color: var(--ash); font: 400 13.5px/1 var(--sans); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.plan-back .ex-i { width: 16px; height: 16px; }
+.plan-back:hover { color: var(--bone); background: rgba(242, 234, 248, 0.05); }
+.plan-steps { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 2px; padding: 2px; border-radius: 13px; background: rgba(18, 14, 24, 0.7); box-shadow: inset 0 0 0 1px var(--seam); }
+.plan-step { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px 0 12px; border: 0; border-radius: 11px; background: none; color: var(--ash); font: 400 13.5px/1 var(--sans); white-space: nowrap; cursor: pointer; transition: color 0.25s; }
+.plan-step:hover:not(:disabled) { color: var(--bone); }
+.plan-step:disabled { cursor: default; color: #7E758D; }
+.plan-step .n { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.plan-step .n b { font: 400 11px var(--mono); color: var(--dust); transition: opacity 0.2s; }
+.plan-step .n .ex-i { position: absolute; width: 16px; height: 16px; color: var(--ecto); stroke-width: 2.4; opacity: 0; }
+.plan-step[aria-current="step"] { color: var(--bone); }
+.plan-step[aria-current="step"] .n b { color: var(--lilac); }
+.plan-step.done .n b { opacity: 0; }
+.plan-step.done .n .ex-i { opacity: 1; filter: drop-shadow(0 0 6px rgba(182, 243, 106, 0.7)); }
+.plan-step-dot { position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 0; width: 0; border-radius: 11px; background: var(--slab-3); box-shadow: inset 0 0 0 1px var(--seam-2); opacity: 0; transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.3s; }
+.plan-step-dot::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 14px; height: 2px; margin-left: -7px; border-radius: 2px; background: var(--lilac); box-shadow: 0 0 10px 2px rgba(197, 158, 255, 0.7); }
+.plan-top-r { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-left: auto; min-width: 0; }
+.plan-bchip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 260px; min-height: 44px; padding: 0 12px 0 14px; border: 0; border-radius: 12px; background: var(--slab); box-shadow: inset 0 0 0 1px var(--seam); color: var(--bone); font: 560 16px/1 var(--display); font-variation-settings: var(--fv); letter-spacing: -0.01em; cursor: pointer; transition: box-shadow 0.2s; }
+.plan-bchip:hover, .plan-bchip[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--lilac); }
+.plan-bchip:disabled { cursor: default; }
+.plan-bchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plan-bchip .ex-i { width: 16px; height: 16px; color: var(--ash); transition: transform 0.25s var(--ease); }
+.plan-bchip[aria-expanded="true"] .ex-i { transform: rotate(180deg); }
+.ex-btn.plan-run { min-height: 44px; padding: 0 18px; font-size: 14.5px; overflow: visible; }
+.plan-run .clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.plan-run .shine { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.34) 50%, transparent 70%); transform: translateX(-130%); }
+.ex-btn.pri.plan-run.blocked { background: rgba(124, 58, 237, 0.2); color: var(--bone); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.32); }
+.ex-btn.pri.plan-run.blocked:hover { background: rgba(124, 58, 237, 0.28); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.5); }
+.plan-badge { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--rose); color: #2A0A12; font: 600 11.5px/1 var(--mono); font-style: normal; box-shadow: 0 0 0 3px var(--void), 0 0 14px rgba(255, 143, 163, 0.7); }
+.plan-fuse { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; display: none; gap: 3px; }
+.plan-fuse i { flex: 1; background: rgba(242, 234, 248, 0.1); transition: background 0.4s, box-shadow 0.4s; }
+.plan-fuse i.on { background: var(--lilac); box-shadow: 0 0 8px rgba(197, 158, 255, 0.8); }
+.plan-fuse i.done { background: var(--ecto); }
+
+/* the stage: the plan is the page */
+.plan-main { position: relative; z-index: 1; min-height: 0; padding: 12px 14px 0; background: radial-gradient(60% 520px at 78% -60px, rgba(144, 70, 255, 0.14), transparent 70%), var(--void); }
+.plan-stage { --layer-off: 0px; position: relative; height: 100%; border-radius: 18px; overflow: clip; isolation: isolate; -webkit-user-select: none; user-select: none; background: radial-gradient(90% 80% at 50% 0%, rgba(58, 22, 115, 0.3), transparent 70%), var(--crypt); box-shadow: inset 0 0 0 1px var(--seam), 0 40px 120px -40px rgba(144, 70, 255, 0.35); }
+.plan-stage.has-layer { --layer-off: calc(var(--ex-layer-w) + 28px); }
+.plan-stage input { -webkit-user-select: text; user-select: text; }
+.plan-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: default; }
+body.app .plan-cv:focus-visible { outline: none; box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.4); border-radius: 18px; }
+.plan-stage[data-phase="edit"] .plan-cv { cursor: crosshair; }
+.plan-stage[data-phase="edit"][data-tool="pan"] .plan-cv { cursor: grab; }
+.plan-stage[data-phase="edit"] .plan-cv.grabbing { cursor: grabbing; }
+.plan-stage[data-phase="edit"][data-tool="wall"] .plan-cv, .plan-stage[data-phase="edit"][data-tool="erase"] .plan-cv { cursor: none; }
+
+/* names set into the plan */
+.plan-labels { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: clip; transition: opacity 0.3s; }
+.plan-labels.off { opacity: 0; }
+.plan-rl, .plan-xl { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+.plan-rl { display: grid; justify-items: center; text-align: center; }
+.plan-rl > span { display: grid; justify-items: center; gap: 1px; }
+.plan-rl b { font: 500 12.5px/1.2 var(--sans); color: var(--bone); text-shadow: 0 1px 6px rgba(5, 3, 7, 0.95), 0 0 2px rgba(5, 3, 7, 0.9); }
+.plan-rl .pp { display: inline-flex; align-items: center; gap: 3px; font: 400 11.5px/1 var(--mono); color: var(--ash); text-shadow: 0 1px 4px rgba(5, 3, 7, 0.95); }
+.plan-rl .pp .ex-i { width: 11px; height: 11px; stroke-width: 2.2; }
+.plan-rl .pp em { display: inline-block; font-style: normal; color: var(--bone); }
+.plan-rl.none .pp { opacity: 0.6; }
+.plan-xl > span { display: inline-flex; align-items: center; gap: 5px; font: 400 12px/1 var(--mono); color: var(--ecto); text-shadow: 0 0 10px rgba(182, 243, 106, 0.5), 0 1px 4px rgba(5, 3, 7, 0.95); }
+.plan-xl em { display: none; font-style: normal; }
+.plan-xl.named em { display: inline; }
+.plan-xl svg { width: 13px; height: 13px; fill: var(--ecto); stroke: none; filter: drop-shadow(0 0 6px rgba(182, 243, 106, 0.8)); }
+.plan-scale-wrap { position: absolute; left: 0; top: 0; z-index: 2; will-change: transform; }
+.plan-scale-l { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0 4px; border: 0; background: none; cursor: pointer; }
+.plan-scale-l:disabled { cursor: default; }
+.plan-scale-l span { padding: 3px 7px; border-radius: 7px; background: rgba(8, 6, 12, 0.82); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.35); font: 400 12px/1.2 var(--mono); color: var(--lilac); transition: box-shadow 0.2s, color 0.2s; }
+.plan-scale-l:not(:disabled):hover span, .plan-scale-l:focus-visible span { color: var(--bone); box-shadow: inset 0 0 0 1px var(--lilac); }
+
+/* 01 drop it in */
+.plan-drop { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; text-align: center; background-image: linear-gradient(rgba(197, 158, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(197, 158, 255, 0.045) 1px, transparent 1px); background-size: 24px 24px; background-position: center; overflow-y: auto; }
+.plan-drop-in { display: flex; flex-direction: column; align-items: center; max-width: 640px; animation: plan-rise 0.5s var(--ease) both; }
+.plan-drop h1 { margin: 0; font: 560 clamp(30px, 3.3vw, 46px)/1.06 var(--display); font-variation-settings: var(--fv); letter-spacing: -0.025em; color: var(--bone); text-wrap: balance; }
+.plan-drop h1 .turn { display: block; color: var(--dust); }
+.plan-drop-act { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 34px; }
+.ex-btn.plan-file { min-height: 54px; padding: 0 24px; font-size: 15.5px; cursor: pointer; }
+.plan-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.plan-file:has(input:focus-visible) { outline: 2px solid var(--lilac); outline-offset: 3px; }
+.plan-samples { display: contents; }
+.plan-sample { display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 16px 6px 8px; border: 0; border-radius: 12px; background: rgba(11, 8, 16, 0.6); box-shadow: inset 0 0 0 1px var(--seam-2); color: var(--bone); font: 500 14.5px/1 var(--sans); cursor: pointer; transition: box-shadow 0.2s, transform 0.25s var(--ease); }
+.plan-sample:hover { box-shadow: inset 0 0 0 1px var(--lilac); transform: translateY(-2px); }
+.plan-sample canvas { width: 56px; height: 40px; border-radius: 7px; background: var(--crypt); box-shadow: inset 0 0 0 1px var(--seam); }
+.ex-btn.plan-back-plan { margin-top: 18px; min-height: 44px; }
+.plan-back-plan .ex-i { width: 16px; height: 16px; }
+.plan-err { display: flex; align-items: center; gap: 10px; margin: 26px 0 0; padding: 10px 16px 10px 12px; border-radius: 12px; background: rgba(255, 214, 107, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 214, 107, 0.35); color: var(--bone); font: 400 14px/1.4 var(--sans); text-align: left; animation: plan-drop-in 0.24s var(--ease); }
+.plan-err i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--candle); box-shadow: 0 0 10px rgba(255, 214, 107, 0.8); }
+.plan-fine { margin: 22px 0 0; font: 400 12.5px/1.5 var(--mono); color: var(--dust); }
+.plan-over { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; margin: 0; border-radius: inherit; background: rgba(8, 5, 12, 0.93); box-shadow: inset 0 0 0 2px var(--lilac), inset 0 0 0 8px rgba(197, 158, 255, 0.12); font: 500 26px var(--display); font-variation-settings: var(--fv); color: var(--lilac); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.plan-stage.over .plan-over { opacity: 1; }
+@keyframes plan-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes plan-drop-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* 02 what it found: four figures, counting up as their part lands */
+.plan-reading { position: absolute; z-index: 3; left: 24px; top: 22px; margin: 0; font: 400 13px/1.4 var(--mono); color: var(--lilac); }
+.plan-reading::after { content: ""; display: inline-block; width: 0.5em; height: 1.05em; margin-left: 3px; vertical-align: -0.18em; background: var(--lilac); box-shadow: 0 0 10px rgba(197, 158, 255, 0.8); animation: plan-blink 1s steps(1) infinite; }
+@keyframes plan-blink { 50% { opacity: 0; } }
+.plan-hud { position: absolute; z-index: 3; left: 12px; top: 12px; display: flex; gap: 2px; padding: 4px; border-radius: 16px; background: rgba(8, 6, 12, 0.78); box-shadow: inset 0 0 0 1px var(--seam); }
+.plan-fs { position: relative; display: grid; gap: 4px; min-width: 44px; min-height: 44px; padding: 8px 12px 7px; border: 0; border-radius: 12px; background: none; color: var(--bone); text-align: left; cursor: pointer; transition: background 0.2s; }
+.plan-fs:hover { background: rgba(242, 234, 248, 0.06); }
+.plan-fs b { display: inline-block; font: 500 28px/1 var(--display); font-variation-settings: var(--fv); letter-spacing: -0.02em; color: var(--bone); font-variant-numeric: tabular-nums; }
+.plan-fs > span { font: 400 12px/1 var(--mono); color: var(--ash); letter-spacing: 0.03em; }
+.plan-fs.ex b { color: var(--ecto); text-shadow: 0 0 16px rgba(182, 243, 106, 0.45); }
+.plan-fs .ex-plus { right: 4px; top: -2px; color: var(--lilac); animation-duration: 0.9s; }
+.plan-fs.ex .ex-plus { color: var(--ecto); }
+.plan-fs .ex-plus.neg { color: var(--ash); }
+
+/* checks: what stops the run, in plain words, tied to the room they name */
+.plan-checks { position: absolute; z-index: 3; right: 12px; top: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: min(420px, 38%); transition: right 0.32s var(--ease); }
+.plan-stage.has-layer .plan-checks { right: var(--layer-off); }
+.plan-chk { display: flex; align-items: flex-start; gap: 10px; max-width: 100%; min-height: 44px; padding: 11px 15px 11px 12px; border: 0; border-radius: 14px; background: rgba(14, 9, 20, 0.94); box-shadow: inset 0 0 0 1px rgba(255, 143, 163, 0.42), 0 14px 34px -18px rgba(0, 0, 0, 0.95); color: var(--bone); font: 400 13.5px/1.4 var(--sans); text-align: left; cursor: pointer; animation: plan-drop-in 0.24s var(--ease); transition: box-shadow 0.25s, opacity 0.25s; }
+.plan-chk.warn { box-shadow: inset 0 0 0 1px rgba(255, 214, 107, 0.36), 0 14px 34px -18px rgba(0, 0, 0, 0.95); }
+.plan-chk.live:hover, .plan-chk.on { box-shadow: inset 0 0 0 1.5px var(--rose), 0 0 30px -8px rgba(255, 143, 163, 0.65); }
+.plan-chk.warn.live:hover, .plan-chk.warn.on, .plan-chk.read:hover { box-shadow: inset 0 0 0 1.5px var(--candle), 0 0 30px -10px rgba(255, 214, 107, 0.55); }
+.plan-chk .mk { position: relative; flex: none; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--rose); color: #2A0A12; box-shadow: 0 0 12px rgba(255, 143, 163, 0.6); transition: background 0.25s, box-shadow 0.25s; }
+.plan-chk.warn .mk { background: var(--candle); color: #2A2008; box-shadow: 0 0 12px rgba(255, 214, 107, 0.5); }
+.plan-chk .mk .glyph { display: grid; place-items: center; }
+.plan-chk .mk .ex-i, .plan-chk .mk .tick { position: absolute; left: 3px; top: 3px; width: 13px; height: 13px; stroke-width: 2.6; }
+.plan-chk .mk .tick { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.plan-chk .mk .tick path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.plan-chk.done, .plan-chk.gone { cursor: default; box-shadow: inset 0 0 0 1px rgba(182, 243, 106, 0.5), 0 0 26px -10px rgba(182, 243, 106, 0.6); }
+.plan-chk.done .mk, .plan-chk.gone .mk { background: var(--ecto); color: #12200A; box-shadow: 0 0 14px rgba(182, 243, 106, 0.8); animation: plan-stamp 0.5s var(--ease-land); }
+.plan-chk.done .mk .glyph, .plan-chk.gone .mk .glyph { opacity: 0; }
+.plan-chk.done .mk .tick, .plan-chk.gone .mk .tick { opacity: 1; }
+.plan-chk.done .mk .tick path, .plan-chk.gone .mk .tick path { animation: plan-draw 0.35s 0.08s var(--ease) forwards; }
+.plan-chk.done .msg, .plan-chk.gone .msg { color: var(--ash); }
+.plan-chk.gone { animation: plan-gone 0.26s var(--ease) forwards; }
+.plan-chk.read { box-shadow: inset 0 0 0 1px rgba(255, 214, 107, 0.36); }
+.plan-sum { display: none; }
+@keyframes plan-stamp { 0% { transform: scale(1.5) rotate(-6deg); opacity: 0.2; } 55% { transform: scale(0.94) rotate(1deg); opacity: 1; } 100% { transform: none; } }
+@keyframes plan-draw { to { stroke-dashoffset: 0; } }
+@keyframes plan-gone { to { opacity: 0; transform: translateX(10px) scale(0.98); } }
+
+/* the tool strip, floating on the plan */
+.plan-dock { position: absolute; z-index: 4; left: calc((100% - var(--layer-off)) / 2); bottom: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; transform: translateX(-50%); pointer-events: none; transition: left 0.32s var(--ease); }
+.plan-dock > * { pointer-events: auto; }
+.plan-strip { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 16px; background: rgba(14, 9, 20, 0.95); box-shadow: inset 0 0 0 1px var(--seam-2), 0 24px 60px -24px rgba(0, 0, 0, 0.95), 0 0 46px -24px rgba(144, 70, 255, 0.5); }
+.plan-tool { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ash); cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s; }
+.plan-tool .ex-i { width: 21px; height: 21px; }
+.plan-tool:hover:not(:disabled) { color: var(--bone); background: rgba(242, 234, 248, 0.07); }
+.plan-tool[aria-pressed="true"] { color: #fff; background: rgba(124, 58, 237, 0.4); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.55), 0 0 18px -6px rgba(144, 70, 255, 0.9); }
+.plan-tool:active:not(:disabled) { transform: scale(0.9); }
+.plan-tool:disabled { color: rgba(185, 174, 199, 0.32); cursor: default; }
+.plan-tool::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 12px); padding: 6px 9px; border-radius: 8px; background: var(--slab-3); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--seam); color: var(--bone); font: 400 12px/1.2 var(--sans); white-space: nowrap; opacity: 0; transform: translate(-50%, 4px); pointer-events: none; transition: opacity 0.18s, transform 0.18s; }
+.plan-tool:hover::after, .plan-tool:focus-visible::after { opacity: 1; transform: translate(-50%, 0); transition-delay: 0.25s; }
+@media (hover: none) { .plan-tool::after { display: none; } }
+.plan-sep { flex: none; width: 1px; height: 24px; margin: 0 4px; background: var(--seam-2); }
+.plan-opts { display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(14, 9, 20, 0.95); box-shadow: inset 0 0 0 1px var(--seam-2), 0 16px 40px -20px rgba(0, 0, 0, 0.9); animation: plan-drop-up 0.2s var(--ease); }
+@keyframes plan-drop-up { from { opacity: 0; transform: translateY(6px); } }
+.plan-brush { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px 0 8px; }
+.plan-brush .bp { display: grid; place-items: center; width: 30px; height: 30px; }
+.plan-brush .bp i { display: block; width: var(--d, 8px); height: var(--d, 8px); border-radius: 50%; background: var(--lilac); box-shadow: 0 0 10px rgba(197, 158, 255, 0.7); transition: width 0.12s, height 0.12s; }
+.plan-brush.erase .bp i { background: none; box-shadow: inset 0 0 0 1.5px var(--ash); }
+.plan-stage input[type="range"] { -webkit-appearance: none; appearance: none; width: 150px; height: 44px; margin: 0; background: none; cursor: pointer; }
+.plan-stage input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--lilac) var(--pct, 50%), var(--slab-3) var(--pct, 50%)); }
+.plan-stage input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--bone); box-shadow: 0 0 0 4px rgba(197, 158, 255, 0.3), 0 2px 8px rgba(0, 0, 0, 0.6); }
+.plan-stage input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--slab-3); }
+.plan-stage input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--lilac); }
+.plan-stage input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--bone); }
+body.app .plan-stage input[type="range"]:focus-visible { outline: none; }
+.plan-stage input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--lilac); }
+
+/* the one line that says what to do next, and leaves once done */
+.plan-hint { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 15px 10px 11px; border-radius: 99px; background: rgba(8, 6, 12, 0.88); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.4), 0 0 24px -6px rgba(144, 70, 255, 0.5); font: 500 13.5px/1 var(--sans); color: var(--bone); pointer-events: none !important; animation: plan-drop-up 0.22s var(--ease); }
+.plan-tap { position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--lilac); box-shadow: 0 0 10px 2px rgba(197, 158, 255, 0.7); }
+.plan-tap i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--lilac); animation: ex-ripple 1.6s ease-out infinite; }
+
+/* segmented choices with a sliding pill (the phone's Paint / Erase, Exit / Main entrance; who's inside; doors) */
+.plan-seg { position: relative; display: flex; padding: 3px; border-radius: 12px; background: var(--void); box-shadow: inset 0 0 0 1px var(--seam); }
+.plan-seg button { position: relative; z-index: 1; flex: 1; min-height: 44px; padding: 0 8px; border: 0; border-radius: 9px; background: none; color: var(--ash); font: 400 13.5px/1 var(--sans); white-space: nowrap; cursor: pointer; transition: color 0.25s; }
+.plan-seg button:hover, .plan-seg button[aria-pressed="true"] { color: var(--bone); }
+.plan-seg .pill { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 9px; background: var(--slab-3); box-shadow: inset 0 0 0 1px var(--seam-2), 0 4px 14px -6px rgba(0, 0, 0, 0.8); transition: transform 0.32s var(--ease), width 0.32s var(--ease); }
+.plan-opts .plan-seg { flex: none; }
+.plan-opts .plan-seg button { padding: 0 12px; }
+
+/* the scale, retyped where it is drawn */
+.plan-scale-pop { position: absolute; left: 0; top: 0; z-index: 7; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(14, 9, 20, 0.97); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.5), 0 18px 44px -18px rgba(0, 0, 0, 0.95), 0 0 30px -12px rgba(144, 70, 255, 0.7); animation: plan-drop-up 0.2s var(--ease); }
+.plan-scale-pop input { width: 88px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--slab); box-shadow: inset 0 0 0 1px var(--seam-2); color: var(--bone); font: 400 15px var(--mono); }
+body.app .plan-scale-pop input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--lilac); }
+.plan-scale-pop input::placeholder { color: var(--dust); }
+.plan-scale-pop .u { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: none; color: var(--ash); font: 400 14px var(--mono); cursor: pointer; }
+.plan-scale-pop .u:hover { color: var(--bone); background: rgba(242, 234, 248, 0.06); }
+.plan-scale-pop .u.m { color: #fff; background: rgba(124, 58, 237, 0.45); }
+
+/* the toast sits above the tool strip, beside the layer */
+.plan-stage .ex-toast { bottom: calc(var(--plan-dock-h, 0px) + 28px); }
+
+/* the plan layer: a drawer inside the stage, a bottom sheet on a phone */
+.plan-stage .ex-layer { top: 12px; right: 12px; bottom: 12px; }
+.ex-lh.plan-lh { align-items: center; padding: 12px 10px 6px 12px; }
+.plan-bname { flex: 1; min-width: 0; min-height: 48px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--bone); font: 560 26px/1.1 var(--display); font-variation-settings: var(--fv); letter-spacing: -0.02em; text-overflow: ellipsis; }
+.plan-bname:hover { background: rgba(242, 234, 248, 0.04); }
+body.app .plan-bname:focus { outline: none; background: var(--slab); box-shadow: inset 0 0 0 1.5px var(--lilac); }
+.ex-lb.plan-lb { gap: 0; padding: 4px 16px 16px; }
+.ex-lb.plan-lb > * { flex-shrink: 0; }
+.plan-k { margin: 10px 0 8px; font: 400 12px/1 var(--mono); color: var(--ash); letter-spacing: 0.04em; }
+.plan-who .pill { background: rgba(124, 58, 237, 0.42); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.5); }
+.plan-tabs { position: relative; display: flex; gap: 2px; margin: 22px 0 6px; border-bottom: 1px solid var(--seam); }
+.plan-tabs button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ash); font: 400 14px/1 var(--sans); cursor: pointer; }
+.plan-tabs button b { margin-left: 4px; font: 400 12px var(--mono); color: var(--dust); }
+.plan-tabs button[aria-selected="true"] { color: var(--bone); }
+.plan-tabs button[aria-selected="true"] b { color: var(--lilac); }
+.plan-tab-line { position: absolute; bottom: -1px; left: 0; height: 2px; width: 0; border-radius: 2px; background: var(--lilac); box-shadow: 0 0 10px rgba(197, 158, 255, 0.7); transition: transform 0.28s var(--ease), width 0.28s var(--ease); }
+.plan-items { display: flex; flex-direction: column; gap: 2px; min-height: 60px; }
+.plan-empty { margin: 14px 2px; font: 400 14px/1.45 var(--sans); color: var(--ash); }
+.plan-row { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 6px; border-radius: 12px; transition: background 0.2s; }
+.plan-row:hover, .plan-row:focus-within { background: rgba(242, 234, 248, 0.045); }
+.plan-row .sw { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.plan-in { min-width: 0; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--bone); font: 400 14px var(--sans); }
+.plan-in:hover { background: rgba(242, 234, 248, 0.04); }
+body.app .plan-in:focus { outline: none; background: var(--slab); box-shadow: inset 0 0 0 1.5px var(--lilac); }
+.plan-in.nm { flex: 1; }
+.plan-stp { display: flex; align-items: center; flex: none; border-radius: 11px; background: var(--void); box-shadow: inset 0 0 0 1px var(--seam); }
+.plan-stp .ex-ib .ex-i { width: 15px; height: 15px; }
+.plan-stp .num { width: 44px; padding: 0 2px; text-align: center; font-family: var(--mono); }
+.plan-row .plan-rm .ex-i { width: 18px; height: 18px; }
+.plan-star { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 11px; background: none; color: var(--dust); cursor: pointer; }
+.plan-star .ex-i { width: 18px; height: 18px; }
+.plan-star[aria-pressed="true"] { color: var(--ecto); }
+.plan-star[aria-pressed="true"] .ex-i { fill: var(--ecto); filter: drop-shadow(0 0 6px rgba(182, 243, 106, 0.8)); }
+.plan-star:hover { background: rgba(242, 234, 248, 0.06); color: var(--bone); }
+.plan-row.door { flex-wrap: wrap; row-gap: 2px; padding-top: 6px; }
+.plan-row.door .dn { flex: 1; min-width: 0; padding-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 14px var(--sans); color: var(--bone); }
+.plan-row.door .dn small { margin-left: 6px; font: 400 12px var(--mono); color: var(--ash); }
+.plan-row.door .plan-seg { flex-basis: 100%; }
+.plan-row.door .plan-seg button { font-size: 13px; }
+.plan-row.door .plan-seg button[aria-pressed="true"] { background: var(--slab-3); box-shadow: inset 0 0 0 1px var(--seam-2); }
+.plan-row.door .plan-seg button.fire[aria-pressed="true"] { background: rgba(124, 58, 237, 0.38); box-shadow: inset 0 0 0 1px rgba(197, 158, 255, 0.5); }
+.plan-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--seam); }
+.ex-btn.plan-sm { min-height: 44px; padding: 0 14px; font-size: 13.5px; }
+.ex-btn.line.plan-sm:disabled { color: var(--dust); box-shadow: inset 0 0 0 1px var(--seam); cursor: default; }
+.ex-btn.line[aria-pressed="true"] { background: rgba(124, 58, 237, 0.35); box-shadow: inset 0 0 0 1px var(--lilac); }
+.plan-disc { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin-top: 10px; padding: 0 6px 0 4px; border: 0; border-radius: 10px; background: none; color: var(--ash); font: 400 14px var(--sans); text-align: left; cursor: pointer; }
+.plan-disc:hover { color: var(--bone); }
+.plan-disc .ex-i { width: 16px; height: 16px; transition: transform 0.25s var(--ease); }
+.plan-disc[aria-expanded="true"] .ex-i { transform: rotate(180deg); }
+.plan-rd { display: grid; gap: 6px; padding: 2px 4px 6px; animation: plan-drop-in 0.2s var(--ease); }
+.plan-sl { display: flex; align-items: center; gap: 12px; font: 400 14px var(--sans); color: var(--bone); }
+.plan-sl input { flex: 1; }
+.plan-sl output { min-width: 32px; font: 400 13px var(--mono); color: var(--ash); text-align: right; }
+.plan-note { margin: 4px 0 0; font: 400 13.5px/1.4 var(--sans); color: var(--candle); }
+
+/* in between: the steps sit in the row (never over the chip) with their labels folded away, and the way back is its arrow */
+@media (max-width: 1180px) and (min-width: 761px) {
+  .plan-steps { position: static; transform: none; flex: none; margin: 0 auto; }
+  .plan-step { min-width: 44px; padding: 0 11px; justify-content: center; }
+  .plan-step:not([aria-current]) .lb, .plan-back .lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .plan-back { flex: none; justify-content: center; width: 44px; padding: 0; }
+  .plan-top-r { margin-left: 0; }
+  .ex-btn.plan-run { flex: none; }
+}
+/* beside the open drawer the checks have no room next to the figures here: they go under them */
+@media (max-width: 1280px) and (min-width: 761px) {
+  .plan-stage.has-layer .plan-checks { top: 88px; left: 12px; width: auto; align-items: flex-start; }
+}
+/* just above the fold the centred steps come close: a long plan name ends sooner */
+@media (max-width: 1280px) and (min-width: 1181px) {
+  .plan-bchip { max-width: 200px; }
+}
+/* narrower still: the wordmark makes room for the plan's name, and beside the open drawer the tools fold onto two rows */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .plan-bar .ex-mark span { display: none; }
+  .plan-bar .ex-mark { min-width: 44px; justify-content: center; padding-right: 0; }
+  .plan-stage.has-layer .plan-dock { max-width: calc(100% - var(--layer-off) - 16px); }
+  .plan-stage.has-layer .plan-strip, .plan-stage.has-layer .plan-opts { flex-wrap: wrap; justify-content: center; }
+  .plan-stage.has-layer .plan-strip .plan-sep { display: none; }
+  .plan-stage.has-layer .plan-hint { line-height: 1.3; }
+}
+
+/* phone: the full editor, compact over the plan */
+@media (max-width: 760px) {
+  .plan-bar { gap: 4px; }
+  .plan-steps { display: none; }
+  /* the way back stays beside the logo: its word while there is room, its arrow once the plan's name and Run are in */
+  .plan-bar:not(:has(.plan-top-r:empty)) .plan-back { flex: none; justify-content: center; width: 44px; padding: 0; }
+  .plan-bar:not(:has(.plan-top-r:empty)) .plan-back .lb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .plan-top-r:empty { display: none; }
+  .plan-fuse { display: flex; }
+  .plan-top-r { flex: 1; gap: 6px; }
+  .plan-bchip { flex: 1; max-width: none; font-size: 15px; padding: 0 8px 0 12px; gap: 4px; }
+  .plan-bchip span { flex: 1; text-align: left; }
+  .ex-btn.plan-run { flex: none; padding: 0 10px; font-size: 14px; }
+  /* the way back took its place beside the logo: Run gives up its arrow so the plan's name still fits */
+  .plan-run .arr { display: none; }
+  .plan-main { padding: 0; }
+  .plan-stage { border-radius: 0; box-shadow: none; --sheet-h: min(58%, 540px); }
+  .plan-stage.has-layer { --layer-off: 0px; }
+  .plan-stage.sheet-full { --sheet-h: calc(100% - 56px); }
+  body.app .plan-cv:focus-visible { border-radius: 0; }
+  .plan-drop { padding: 20px 16px; }
+  .plan-drop h1 { font-size: 30px; }
+  .plan-drop-act { flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; gap: 10px; margin-top: 28px; }
+  .plan-samples { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .plan-sample { flex-direction: column; gap: 8px; padding: 10px; font-size: 13.5px; }
+  .plan-sample canvas { width: 100%; height: 56px; }
+  .plan-hud { left: 16px; right: 16px; justify-content: space-between; padding: 3px; }
+  .plan-fs { padding: 7px 8px 6px; }
+  .plan-fs b { font-size: 22px; }
+  .plan-fs > span { font-size: 11px; }
+  .plan-checks { left: 16px; right: 16px; top: 78px; width: auto; align-items: stretch; }
+  .plan-stage.has-layer .plan-checks { right: 16px; top: 12px; align-items: flex-start; }
+  .plan-stage.has-layer .plan-chk:not(.plan-sum), .plan-stage.has-layer .plan-hud { display: none; }
+  .plan-sum { display: flex; }
+  .plan-chk { font-size: 13px; padding: 10px 12px; }
+  .plan-dock { left: 16px; right: 16px; bottom: 12px; transform: none; }
+  .plan-stage.has-layer .plan-dock { visibility: hidden; }
+  .plan-desk { display: none; }
+  .plan-strip { gap: 0; padding: 3px; }
+  .plan-strip .plan-sep { display: none; }
+  .plan-opts { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  .plan-stage input[type="range"] { width: 120px; }
+  .plan-stage .ex-layer { top: auto; left: 0; right: 0; bottom: 0; height: var(--sheet-h); max-height: calc(100% - 56px); border-radius: 22px 22px 0 0; }
+  .plan-stage.has-layer .ex-toast { bottom: calc(var(--sheet-h) + 12px); }
+  .plan-bname { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-bar *, .plan-stage *, .plan-stage *::before, .plan-stage *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .plan-drop-in, .plan-err, .plan-reading::after, .plan-chk, .plan-chk .mk, .plan-chk .mk .tick path, .plan-opts, .plan-hint, .plan-tap i, .plan-scale-pop, .plan-rd { animation: none !important; }
+  .plan-chk .mk .tick path { stroke-dashoffset: 0; }
+  .plan-step-dot, .plan-step .n b, .plan-fuse i, .plan-bchip .ex-i, .plan-labels, .plan-sample, .plan-over, .plan-checks, .plan-chk, .plan-dock, .plan-tool, .plan-tool::after, .plan-brush .bp i, .plan-seg .pill, .plan-tab-line, .plan-disc .ex-i, .plan-row { transition: none !important; }
+}

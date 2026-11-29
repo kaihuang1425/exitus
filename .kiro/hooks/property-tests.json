@@ -1,0 +1,21 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Property tests on simulation and model changes",
+      "description": "Runs the fast-check property suites whenever simulation, model or imaging code is saved, so a broken invariant (occupants vanishing, fire going backwards) shows up immediately.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/(sim|model|imaging)/src/.*\\.ts$",
+      "action": { "type": "command", "command": "npm run test:prop" },
+      "timeout": 180
+    },
+    {
+      "name": "Hypothesis tests on Blender helpers",
+      "description": "Runs the pure-Python property tests for wall meshing and trailer timing when those helpers change.",
+      "trigger": "PostFileSave",
+      "matcher": "blender/exitus_blender/.*\\.py$",
+      "action": { "type": "command", "command": "python -m pytest blender/exitus_blender -q" },
+      "timeout": 120
+    }
+  ]
+}

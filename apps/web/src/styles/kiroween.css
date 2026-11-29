@@ -1,0 +1,51 @@
+/* Kiroween: the EXITUS design system.
+   Kiro's night and its one purple, with Halloween's two lights: pumpkin fire and ectoplasm exits.
+   Mono display type with {braces}, square-ish corners, hairline seams instead of tinted pills.
+   A deliberately single, dark look. Shared by the landing page and the app. */
+
+:root {
+  color-scheme: dark;
+  /* ground: near-black with a violet bias, stepping up in tone */
+  --void: #050307;
+  --crypt: #0B0810;
+  --slab: #120E18;
+  --slab-2: #1A1522;
+  --slab-3: #241D2E;
+  --seam: #2A2334;
+  --seam-2: #3B3149;
+  /* ink */
+  --bone: #F4EFFB;
+  --ash: #BEB4CC;
+  --dust: #8B8199;
+  --dim: #5E5669;
+  /* meaning */
+  --kiro: #9046FF;      /* the action */
+  --kiro-hi: #A866FF;
+  --kiro-deep: #3A1673;
+  --lilac: #C59EFF;     /* links, the agent, the ghost's voice */
+  --pumpkin: #FF7A1A;   /* fire */
+  --ember: #FFB066;
+  --ecto: #B6F36A;      /* exits, safe, out */
+  --rose: #FF8FA3;      /* lost */
+  --candle: #FFD66B;    /* needs an answer */
+  --ghost: #EEE6FF;
+  /* the one gradient: witching hour, purple into pumpkin */
+  --witch: linear-gradient(100deg, #9046FF 0%, #C150C8 52%, #FF7A1A 100%);
+  /* type */
+  --display: "Martian Mono", ui-monospace, "Cascadia Mono", monospace;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Fragment Mono", ui-monospace, "Cascadia Mono", monospace;
+  /* shape */
+  --r-s: 6px;
+  --r: 10px;
+  --r-l: 16px;
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-land: cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+/* {braces}: the Kiroween mark for a value that matters */
+.brace { white-space: nowrap; }
+.brace::before { content: "{"; color: var(--dim); margin-right: 0.04em; }
+.brace::after { content: "}"; color: var(--dim); margin-left: 0.04em; }
+.burn { background: var(--witch); -webkit-background-clip: text; background-clip: text; color: transparent; }

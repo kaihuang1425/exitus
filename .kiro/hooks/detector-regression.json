@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Detector regression on imaging changes",
+      "description": "Runs the universal-import properties (any drawing simulatable, counts match, scale within 15%, frames ignored) whenever detection code or the test drawings change, so a tweak that helps one plan can't quietly break others.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/imaging/src/(autodetect|morph|drawing|importer)\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run packages/imaging/src/autodetect.prop.test.ts" },
+      "timeout": 240
+    },
+    {
+      "name": "Review a plan the detector got wrong",
+      "description": "When a failing plan is saved into fixtures/plans, ask the agent to reproduce it as a generated drawing and add it to the property tests before changing the detector.",
+      "trigger": "PostFileSave",
+      "matcher": "fixtures/plans/.*\\.(png|jpe?g|pdf)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A floor plan the detector got wrong was just saved. Read .kiro/specs/universal-import/design.md, describe which pipeline step failed on this plan, extend drawLayout or layoutArb so a generated drawing reproduces the failure, and add it to packages/imaging/src/autodetect.prop.test.ts. Do not change autodetect.ts until the new case fails for the right reason."
+      },
+      "timeout": 600
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "blackthorn-manor",
+    "name": "Blackthorn Manor",
+    "preset": "attraction",
+    "blurb": "A Halloween party in an old manor: a packed ballroom, a library, a glass conservatory, doors closed against the draught.",
+    "occupants": 144,
+    "widthM": 32,
+    "heightM": 22,
+    "fire": [
+      9.5,
+      14
+    ]
+  },
+  {
+    "id": "hollow-warehouse",
+    "name": "The Hollow Warehouse",
+    "preset": "attraction",
+    "blurb": "A haunted maze in an old warehouse: six dark lanes, switchbacks, two hidden staff doors.",
+    "occupants": 120,
+    "widthM": 36,
+    "heightM": 24
+  },
+  {
+    "id": "apartment-13b",
+    "name": "Apartment 13B",
+    "preset": "residential-night",
+    "blurb": "A two-bedroom flat at 3 AM. One front door. One bedroom door left open.",
+    "occupants": 4,
+    "widthM": 12,
+    "heightM": 9
+  },
+  {
+    "id": "ravenhill-school",
+    "name": "Ravenhill School, East Wing",
+    "preset": "office",
+    "blurb": "A school wing during lessons: one long corridor, two stairs, and the main entrance everyone knows.",
+    "occupants": 254,
+    "widthM": 48,
+    "heightM": 20
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Mirror Blender MCP changes into build_scene_kit.py",
+      "description": "After any Blender MCP tool call, makes sure the change is captured in the scene-kit build script so the kit stays reproducible headless.",
+      "trigger": "PostToolUse",
+      "matcher": "@blender",
+      "action": {
+        "type": "agent",
+        "prompt": "You just changed the Blender scene through the Blender MCP server. If the change is one the user wants to keep, add or update the equivalent bpy code in blender/build_scene_kit.py so the scene kit can be rebuilt with `blender -b -P blender/build_scene_kit.py` and no MCP connection. Keep the script idempotent: delete and recreate named datablocks (M_*, RIG_*, GN_*) rather than appending duplicates. If the change was exploratory and not accepted yet, do nothing and say so in one line."
+      }
+    }
+  ]
+}

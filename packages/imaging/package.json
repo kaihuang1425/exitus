@@ -1,0 +1,12 @@
+{
+  "name": "@exitus/imaging",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@exitus/model": "0.1.0"
+  }
+}

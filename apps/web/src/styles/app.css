@@ -1,0 +1,120 @@
+/* The simulator's older pieces (the importer, until it is rebuilt): Kiro's night and purple, pumpkin fire, ectoplasm exits, hairline seams. Loaded after house.css and
+   exitus.css, which it re-voices; demo.css (the shell, from the landing page) comes last and holds the tokens.
+   The mono display titles and the {braces} are retired: titles are Fraunces, as on the landing page. */
+
+:root,
+body.app {
+  /* ground */
+  --bg: var(--void);
+  --bg-alt: var(--crypt);
+  --panel: #0E0B13;
+  --surface: var(--slab);
+  --surface-2: var(--slab-2);
+  --surface-3: var(--slab-3);
+  --hover: #2E2639;
+  --hair: rgba(197, 158, 255, 0.1);
+  --rule: rgba(197, 158, 255, 0.08);
+  --line: var(--seam-2);
+  /* ink */
+  --ink: var(--bone);
+  --muted: var(--ash);
+  --soft: #9C92AB;
+  --faint: #9C92AB;
+  /* meaning */
+  --ok: var(--ecto);
+  --ok-soft: rgba(182, 243, 106, 0.14);
+  --bad: var(--rose);
+  --bad-soft: rgba(255, 143, 163, 0.14);
+  --ask: var(--candle);
+  --ask-soft: rgba(255, 214, 107, 0.14);
+  --ai: var(--lilac);
+  --ai-soft: rgba(197, 158, 255, 0.14);
+  --fire: var(--pumpkin);
+  --accent: var(--lilac);
+  --accent-ink: #fff;
+  --accent-soft: #261742;
+  --on-soft: #E6D6FF;
+  --selected: #21173A;
+  --selected-ring: rgba(144, 70, 255, 0.6);
+  /* the one gradient, re-voiced: witching hour */
+  --g1: #9046FF;
+  --g2: #C150C8;
+  --g3: #FF7A1A;
+  --grad: var(--witch);
+  --grad-soft: linear-gradient(135deg, rgba(144, 70, 255, 0.13), rgba(193, 80, 200, 0.07) 55%, rgba(255, 122, 26, 0.06));
+  --grad-edge: linear-gradient(135deg, rgba(144, 70, 255, 0.7), rgba(193, 80, 200, 0.35), rgba(255, 122, 26, 0.35));
+  /* shape: square-ish */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r: 10px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-2xl: 16px;
+  /* type */
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Fragment Mono", ui-monospace, "Cascadia Mono", monospace;
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif; /* the display voice */
+  /* motion: real time, never scaled by playback speed */
+  --dur-tap: 120ms;
+  --dur-quick: 220ms;
+  --dur-move: 480ms;
+  --dur-story: 1400ms;
+}
+body.app { font-size: 15px; background: radial-gradient(70% 420px at 70% -60px, rgba(144, 70, 255, 0.12), transparent 70%), var(--void); }
+
+/* headlines in the landing page's Fraunces; two beats, the second grey (.turn) */
+.title-row h1, .vh { font-family: var(--display); font-weight: 560; font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 72; letter-spacing: -0.02em; }
+.title-row h1 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.08; }
+.panel h2, .sect-h h2 { font-family: var(--display); font-weight: 560; font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 72; font-size: 19px; letter-spacing: -0.01em; }
+
+/* hairlines, not tinted pills */
+.btn { border-radius: var(--r); }
+.btn.pri { background: var(--kiro); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 26px -10px rgba(144, 70, 255, 0.8); }
+.btn.pri:hover { background: #8C42ED; color: #fff; filter: none; }
+.btn.out, .btn.text { color: var(--lilac); }
+.btn.out { box-shadow: inset 0 0 0 1px var(--seam-2); }
+.btn.tonal { background: var(--slab-3); color: var(--bone); }
+.card, .timeline, .stage, .canvas-wrap, .tool, .opt, .ward, .rule { border-radius: var(--r-lg); }
+.card, .timeline, .run-ctl { box-shadow: inset 0 0 0 1px var(--seam); background: var(--slab); }
+.seg { border-radius: var(--r); }
+.stage { background: radial-gradient(110% 90% at 50% 0%, rgba(58, 22, 115, 0.35), transparent 70%), var(--crypt); box-shadow: inset 0 0 0 1px var(--seam); }
+.timeline .time { font-family: var(--mono); }
+
+/* selection: Kiro purple, ringed */
+.seg button[aria-pressed="true"],
+.opt[aria-pressed="true"],
+.speed button[aria-pressed="true"],
+.tool[aria-pressed="true"],
+.ward[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--selected-ring);
+}
+.ward[aria-pressed="true"] small { color: var(--muted); }
+.timeline .play { background: var(--kiro); color: #fff; }
+.track .done { background: var(--witch); }
+
+/* ================= Layout does the explaining =================
+   No captions, hints or field labels where the arrangement already says it:
+   the building's name is its picker, the HUD chips are the legend, the stones are the list,
+   salt is counted in pips, and a click previews itself on the plan before it lands. */
+
+.title-row { align-items: center; }
+.btn.out[aria-pressed="true"] { background: var(--selected); color: var(--ink); box-shadow: inset 0 0 0 1px var(--selected-ring); }
+
+/* labels over the 3D plan: plain DOM, placed by one projector each frame */
+.stage { container-type: inline-size; }
+.scene { position: relative; width: 100%; height: 100%; }
+.labels { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.lblw { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+.lblw.l1 { z-index: 1; } .lblw.l2 { z-index: 2; } .lblw.l3 { z-index: 3; } .lblw.l4 { z-index: 4; }
+/* a phone-width stage has no room for room names; exits stay named, and the headline names the fire's room */
+@container (max-width: 520px) { .lbl.room { display: none; } }
+
+/* phones: a stage shaped like the plan, and lighter chips so the legend fits one row */
+@media (max-width: 760px) {
+  .stage { height: min(calc(64vw + 110px), 60vh); min-height: 300px; }
+  .stage-hud { left: 10px; right: 10px; top: 10px; gap: 6px; }
+  .title-row { gap: 10px; }
+}
+

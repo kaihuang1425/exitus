@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Honesty and tone check on user-facing copy",
+      "description": "Reviews saved UI and epitaph files against the honesty and tone rules in product steering.",
+      "trigger": "PostFileSave",
+      "matcher": "(apps/web/src/(viewer|haunt|trailer|import|ui)/.*\\.tsx|packages/sim/src/epitaphs\\.ts)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Check the file that was just saved against .kiro/steering/product.md. Flag, and offer a fix for: any wording that implies EXITUS is a safety, fire engineering or code compliance tool; any screen that shows results without the disclaimer footer; parameters not labelled as illustrative; epitaphs that mock a person rather than the situation, mention injuries or gore, or exceed 60 characters. If everything complies, reply with one line saying so and change nothing."
+      }
+    }
+  ]
+}
